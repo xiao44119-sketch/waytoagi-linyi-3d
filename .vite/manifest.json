@@ -1,0 +1,161 @@
+{
+  "_GLTFLoader-CavMiOf-.js": {
+    "file": "_next/static/chunks/GLTFLoader-CavMiOf-.js",
+    "name": "GLTFLoader",
+    "imports": [
+      "_three.module-tEI4_l7d.js"
+    ]
+  },
+  "_framework-D_rUT4EX.js": {
+    "file": "_next/static/chunks/framework-D_rUT4EX.js",
+    "name": "framework",
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js"
+    ]
+  },
+  "_rolldown-runtime-C60lm6uB.js": {
+    "file": "_next/static/chunks/rolldown-runtime-C60lm6uB.js",
+    "name": "rolldown-runtime"
+  },
+  "_rotate-ccw-9mShW8GF.js": {
+    "file": "_next/static/chunks/rotate-ccw-9mShW8GF.js",
+    "name": "rotate-ccw",
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "_framework-D_rUT4EX.js"
+    ]
+  },
+  "_sound-fx-Djt-0QOU.js": {
+    "file": "_next/static/chunks/sound-fx-Djt-0QOU.js",
+    "name": "sound-fx",
+    "imports": [
+      "_rotate-ccw-9mShW8GF.js"
+    ]
+  },
+  "_three.module-tEI4_l7d.js": {
+    "file": "_next/static/chunks/three.module-tEI4_l7d.js",
+    "name": "three.module"
+  },
+  "_x-CkFFpxYP.js": {
+    "file": "_next/static/chunks/x-CkFFpxYP.js",
+    "name": "x",
+    "imports": [
+      "_rotate-ccw-9mShW8GF.js"
+    ]
+  },
+  "app/bamboo-workshop.tsx": {
+    "file": "_next/static/chunks/bamboo-workshop-DMaEdpOt.js",
+    "name": "bamboo-workshop",
+    "src": "app/bamboo-workshop.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "_sound-fx-Djt-0QOU.js",
+      "_rotate-ccw-9mShW8GF.js",
+      "_framework-D_rUT4EX.js",
+      "_three.module-tEI4_l7d.js"
+    ],
+    "css": [
+      "_next/static/css/bamboo-workshop._1A--RwT.css"
+    ]
+  },
+  "app/immersive-street.tsx": {
+    "file": "_next/static/chunks/immersive-street-BpEx_qDa.js",
+    "name": "immersive-street",
+    "src": "app/immersive-street.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "_framework-D_rUT4EX.js",
+      "_three.module-tEI4_l7d.js",
+      "_GLTFLoader-CavMiOf-.js"
+    ],
+    "css": [
+      "_next/static/css/immersive-street.ZEh26wKF.css"
+    ]
+  },
+  "app/ink-pond.tsx": {
+    "file": "_next/static/chunks/ink-pond-BQ8jBBa_.js",
+    "name": "ink-pond",
+    "src": "app/ink-pond.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "_sound-fx-Djt-0QOU.js",
+      "_rotate-ccw-9mShW8GF.js",
+      "_x-CkFFpxYP.js",
+      "_framework-D_rUT4EX.js",
+      "_three.module-tEI4_l7d.js"
+    ],
+    "css": [
+      "_next/static/css/ink-pond.BYnfDcV6.css"
+    ]
+  },
+  "app/page.tsx": {
+    "file": "_next/static/chunks/page-DZAUWHip.js",
+    "name": "page",
+    "src": "app/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "virtual:vinext-app-browser-entry",
+      "_rotate-ccw-9mShW8GF.js",
+      "_x-CkFFpxYP.js",
+      "_framework-D_rUT4EX.js",
+      "_three.module-tEI4_l7d.js",
+      "_GLTFLoader-CavMiOf-.js"
+    ],
+    "dynamicImports": [
+      "app/immersive-street.tsx",
+      "app/bamboo-workshop.tsx",
+      "app/ink-pond.tsx"
+    ]
+  },
+  "node_modules/.pnpm/vinext@1.0.0-beta.5_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_b79f96eac0df69dff29a3f5c3c8024f5/node_modules/vinext/dist/shims/internal/app-route-prefetch-policy.js": {
+    "file": "_next/static/chunks/app-route-prefetch-policy-DtQY2mqS.js",
+    "name": "app-route-prefetch-policy",
+    "src": "node_modules/.pnpm/vinext@1.0.0-beta.5_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_b79f96eac0df69dff29a3f5c3c8024f5/node_modules/vinext/dist/shims/internal/app-route-prefetch-policy.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "virtual:vinext-app-browser-entry"
+    ]
+  },
+  "node_modules/.pnpm/vinext@1.0.0-beta.5_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_b79f96eac0df69dff29a3f5c3c8024f5/node_modules/vinext/dist/shims/layout-segment-context.js": {
+    "file": "_next/static/chunks/layout-segment-context-DVJPtMTY.js",
+    "name": "layout-segment-context",
+    "src": "node_modules/.pnpm/vinext@1.0.0-beta.5_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_b79f96eac0df69dff29a3f5c3c8024f5/node_modules/vinext/dist/shims/layout-segment-context.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-D_rUT4EX.js"
+    ]
+  },
+  "node_modules/.pnpm/vinext@1.0.0-beta.5_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_b79f96eac0df69dff29a3f5c3c8024f5/node_modules/vinext/dist/shims/streamed-icons.js": {
+    "file": "_next/static/chunks/streamed-icons-B77DYGFv.js",
+    "name": "streamed-icons",
+    "src": "node_modules/.pnpm/vinext@1.0.0-beta.5_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_b79f96eac0df69dff29a3f5c3c8024f5/node_modules/vinext/dist/shims/streamed-icons.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "_framework-D_rUT4EX.js"
+    ]
+  },
+  "virtual:vinext-app-browser-entry": {
+    "file": "_next/static/chunks/index-DYSA_L47.js",
+    "name": "index",
+    "src": "virtual:vinext-app-browser-entry",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "_framework-D_rUT4EX.js"
+    ],
+    "dynamicImports": [
+      "node_modules/.pnpm/vinext@1.0.0-beta.5_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_b79f96eac0df69dff29a3f5c3c8024f5/node_modules/vinext/dist/shims/internal/app-route-prefetch-policy.js",
+      "virtual:vinext-app-browser-entry",
+      "app/page.tsx",
+      "node_modules/.pnpm/vinext@1.0.0-beta.5_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_b79f96eac0df69dff29a3f5c3c8024f5/node_modules/vinext/dist/shims/layout-segment-context.js",
+      "node_modules/.pnpm/vinext@1.0.0-beta.5_@vitejs+plugin-react@6.0.2_vite@8.0.13_@types+node@22.19.19_esbuild_b79f96eac0df69dff29a3f5c3c8024f5/node_modules/vinext/dist/shims/streamed-icons.js"
+    ]
+  }
+}
