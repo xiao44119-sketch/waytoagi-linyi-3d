@@ -1,15 +1,15 @@
 <div align="center">
 
-# 🌌 J.A.R.V.I.S. 3D AGI Metaverse × Linyi Interactive 3D City Atlas
+# 🌌 贾维斯 3D 全息元宇宙中枢 × 临沂城市空间图鉴 (HOLO OS v4.5)
 
-**星港 · 贾维斯全息元宇宙中枢 × 临沂城市空间图鉴（千年文脉 3D 交互版）**
+**星港 · 贾维斯 AGI 元宇宙中枢 × 临沂千年文脉 3D 交互图鉴**
 
-[![Live 3D · JARVIS Metaverse](https://img.shields.io/badge/🌌_LIVE_3D-JARVIS_Metaverse_Hub-00E5D8?style=for-the-badge&labelColor=0A0F1A)](https://xiao44119-sketch.github.io/waytoagi-linyi-3d/galaxy.html)
-[![Live 3D · Linyi City Atlas](https://img.shields.io/badge/🏙️_LIVE_3D-Linyi_Spatial_Atlas-FF9A54?style=for-the-badge&labelColor=0A0F1A)](https://xiao44119-sketch.github.io/waytoagi-linyi-3d/)
+[![Live 3D · 贾维斯全息中枢](https://img.shields.io/badge/🌌_LIVE_3D-贾维斯全息中枢_v4.5-00E5D8?style=for-the-badge&labelColor=0A0F1A)](https://xiao44119-sketch.github.io/waytoagi-linyi-3d/galaxy.html)
+[![Live 3D · 临沂空间图鉴](https://img.shields.io/badge/🏙️_LIVE_3D-临沂_3D_空间图鉴-FF9A54?style=for-the-badge&labelColor=0A0F1A)](https://xiao44119-sketch.github.io/waytoagi-linyi-3d/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38BDF8?style=for-the-badge&labelColor=0A0F1A)](./LICENSE)
-[![Three.js WebGL](https://img.shields.io/badge/Three.js-WebGL_60fps-A855F7?style=for-the-badge&labelColor=0A0F1A)](#architecture)
+[![MediaPipe 21-DOF](https://img.shields.io/badge/MediaPipe_WASM-21点离线骨骼手势-FFB347?style=for-the-badge&labelColor=0A0F1A)](#architecture)
 
-*Built for **WaytoAGI · Everything Is Interactive** — a dual-world browser-native 3D WebGL experience bridging an Iron Man–style J.A.R.V.I.S. AGI command deck in low-Earth orbit with a real OpenStreetMap 3D cultural city sandbox via a fly-through spatial wormhole.*
+*Built for **WaytoAGI · 万物皆可交互** — 零安装、100% 本地离线可用的双世界 3D WebGL 空间操作系统：将近地轨道上的**贾维斯全息元宇宙中枢**（含本地 MediaPipe 21 点骨骼手势、3,600 粒子声波呼吸核、UnrealBloom 辉光与个人开源作品星环）通过三维虫洞与真实 OpenStreetMap **临沂三维文化沙盘**无缝连通。*
 
 </div>
 
@@ -17,27 +17,29 @@
 
 ## ✨ Live Previews (Real 60fps WebGL Captures)
 
-| 🔧 J.A.R.V.I.S. Holo-Forge · 4-Layer Exploded View | ✈️ Cyber-Wing Avatar Flight Past ISS & NASA Earth |
+| 🖐️ HOLO OS v4.5 · 21-DOF Hand HUD & Creator Architecture Dissect | ✈️ Cyber-Wing Avatar Flight Past ISS & NASA Earth |
 | :---: | :---: |
-| ![JARVIS Holo-Forge Exploded View](./docs/preview-jarvis-forge.png) | ![Avatar Flight Past ISS](./docs/preview-avatar-iss.png) |
+| ![Jarvis v4.5 21-DOF Hand & Creator Orbit](./docs/preview-jarvis-v45.png) | ![Avatar Flight Past ISS](./docs/preview-avatar-iss.png) |
 
-| 🏙️ Real OSM Linyi 3D City Atlas · Bamboo Excavation × GLSL Ink Pond |
-| :---: |
-| ![Linyi 3D Spatial Atlas](./docs/preview-linyi-atlas.png) |
+| 🔧 Holo-Forge · 4-Layer Exploded Diorama | 🏙️ Real OSM Linyi 3D City Atlas · Bamboo Excavation × GLSL Ink Pond |
+| :---: | :---: |
+| ![Jarvis Holo-Forge Exploded View](./docs/preview-jarvis-forge.png) | ![Linyi 3D Spatial Atlas](./docs/preview-linyi-atlas.png) |
 
 ---
 
 ## 🚀 Two Interconnected 3D Worlds, Zero Install
 
-### 1. 🌌 J.A.R.V.I.S. AGI Metaverse Hub (`/galaxy.html`)
-- **Mode 01 · J.A.R.V.I.S. Command Core (`贾维斯中枢`)**
-  - Centerpiece multi-ring rotating holographic neural core with live 128-segment voice waveform modulation, real ISS `GLB` orbit, NASA Earth/cloud/atmosphere shader, and a **3D Spatial Wormhole Portal**.
-  - Built-in **Web Speech API voice narration & voice commands**, 5-stage **AGI Awakening Evolution Spire (`L1 → L5`)**, and optional **pure-Canvas optical hand-motion tracking (`🖐️ 隔空手势`)** via webcam with zero external ML CDN dependencies.
-- **Mode 02 · Metaverse Holo-Forge (`元宇宙造物炉`)**
-  - Fuse any two of 88 concepts (backed by a normalized 12D semantic embedding space) into a live procedural **4-layer 3D miniature Metaverse diorama** (`Cyber Lanting Pavilion`, `Quantum Art-of-War Drone Fortress`, `Neon Langya 2077`, `Dyson AGI Singularity`, `Healing Bonfire Island`, `Maker Geodesic Dome`, plus arbitrary custom pairs).
-  - **Iron Man Explode View (`🔧 战甲级全息拆解`)**: Smoothly separates the generated 3D world into `Substrate / Architecture / Energy Field / AGI Swarm` layers with live slider control and anti-gravity overdrive.
-- **Mode 03 · Multi-Agent Swarm & Pilotable Avatar (`智能体与化身漫游`)**
-  - Dispatch **4 specialized 3D AI Agent Drones** (`Architect`, `Creator`, `Strategist`, `Navigator`) along curved multi-head attention trajectories for any custom prompt, or switch to **Third-Person Cyber-Wing Flight (`W/A/S/D` + `Space` Hyper-Boost)** to collect concept cores and **fly straight through the 3D Wormhole Portal** into the Linyi 3D City Atlas!
+### 1. 🌌 贾维斯 AGI 元宇宙中枢 (`/galaxy.html` · HOLO OS v4.5)
+- **NEW in v4.5 · 100% 本地离线 MediaPipe 21 关键点骨骼手势 (`assets/jarvis/jarvis-hand-tracker.js`)**
+  - 内置本地 WASM 模型（零外部 Google CDN 依赖，国内微信与离线环境秒开）：支持 **`🖐️ 张掌环绕`**（360° 空间旋转）、**`🤏 双指捏拉卡尺`**（无级拆解四层全息工程结构 `0%–100%`）、**`✊ 握拳磁吸合拢`** 与 **`✌️ 剪刀手奇点充能`**（0.62s 隔空切换青/金双生矩阵），并附带免摄像头的 **`🤖 骨骼演示`** 自动推演模式。
+- **NEW in v4.5 · 可 Fork 的个人开源数字名片星环 (`assets/jarvis/jarvis-profile.js`)**
+  - 6 颗旗舰代表作卫星环绕核心运转，点击即可查看获奖履历、在线体验或**将任意项目的真实 4 层工程架构载入造物炉进行双指全息拆解**；任何人 Fork 后只需改一个配置文件即可生成专属 3D 贾维斯名片。
+- **Mode 01 · 贾维斯中枢 (`3,600` 粒子声波呼吸核 + `UnrealBloomPass` 电影级选择性辉光)**
+  - 斐波那契球面 3,600 粒子声波呼吸云、三轴陀螺仪、128 段实时语音波形环、NASA 地球大气着色器、瘦身优化版 ISS 国际空间站 `GLB` 与五阶 **AGI 觉醒全息塔 (`L1 → L5`)**。
+- **Mode 02 · 元宇宙造物炉 (`元宇宙造物炉`)**
+  - 任选 88 颗概念星辰（12D 归一化语义向量空间）融合锻造 4 层可拆解 3D 元宇宙微缩世界，支持滑杆或双指捏拉进行战甲级爆炸图拆解。
+- **Mode 03 · 智能体编队与化身漫游 (`智能体与化身漫游`)**
+  - 派遣 4 名 3D AI 智能体无人机沿多头注意力航迹协同作业，或亲自驾驶第三人称赛博穿梭机（`W/A/S/D` + `Space` 曲速）收集概念能量核、直接冲入 **临沂 3D 时空跃迁门**！
 
 ### 2. 🏙️ Linyi 3D Spatial Atlas · Interactive Heritage (`/`)
 - **Real OpenStreetMap 3D Urban Sandbox**: WGS84 road network, Yi River waterfront geometry, day/sunset/night lighting, and 8 procedural landmarks + first-person Lantian night-market walkthrough (`lantian-street.glb`).

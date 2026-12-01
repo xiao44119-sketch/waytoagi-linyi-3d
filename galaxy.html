@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>星港 · J.A.R.V.I.S. 全息元宇宙中枢 | AGI METAVERSE OS</title>
+<title>星港 · 贾维斯全息元宇宙中枢 | HOLO OS v4.5</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2305060a'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%238fe9ff' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23ffb347'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/logo.css">
 <style>
@@ -68,7 +68,7 @@ body.overdrive-gold .deck-frame .cnr{border-color:rgba(255,179,71,.5)}
 }
 .back-home:hover{border-color:var(--holo);color:#fff;box-shadow:0 0 16px rgba(143,233,255,.25)}
 .title-badge{
-  display:flex;align-items:center;gap:8px;padding:6px 11px;
+  display:flex;align-items:center;gap:7px;padding:6px 10px;flex-shrink:0;
   border:1px solid rgba(143,233,255,.18);background:rgba(8,15,24,.68);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
 }
@@ -100,12 +100,12 @@ body.overdrive-gold .mode-tab.active{
   box-shadow:0 0 18px rgba(255,179,71,.24);
 }
 
-.hud-right{display:flex;align-items:center;gap:6px}
+.hud-right{display:flex;align-items:center;gap:5px;flex-shrink:0}
 .hud-btn{
-  display:inline-flex;align-items:center;gap:5px;padding:7px 10px;
+  display:inline-flex;align-items:center;gap:4px;padding:6px 8px;
   border:1px solid rgba(143,233,255,.22);background:rgba(8,15,24,.72);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--fg-2);
+  font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--fg-2);
   cursor:pointer;transition:.2s var(--ease);white-space:nowrap;
 }
 .hud-btn:hover{border-color:var(--holo);color:#fff;box-shadow:0 0 12px rgba(143,233,255,.2)}
@@ -160,13 +160,14 @@ body.overdrive-gold .mode-tab.active{
 .s-item:hover{background:rgba(143,233,255,.12)}
 .s-item small{font-family:var(--mono);font-size:9.5px;color:var(--mut)}
 
-/* 手势摄像头 HUD */
+/* 手势摄像头与 21 点骨骼 HUD */
 .gesture-card{display:none}
 .gesture-card.on{display:block}
-.cam-box{position:relative;width:100%;height:112px;background:#030810;border:1px solid rgba(143,233,255,.28);overflow:hidden}
-#camVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.68;filter:hue-rotate(155deg) saturate(1.4) contrast(1.1)}
-#camReticle{position:absolute;width:22px;height:22px;border:1.5px solid var(--gold);border-radius:50%;transform:translate(-50%,-50%);left:50%;top:50%;box-shadow:0 0 10px var(--gold);pointer-events:none;transition:left .08s,top .08s}
-.cam-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--mut);margin-top:5px}
+.cam-box{position:relative;width:100%;height:126px;background:radial-gradient(circle at 50% 50%,#071628 0%,#030810 100%);border:1px solid rgba(143,233,255,.28);overflow:hidden}
+#camVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.56;filter:hue-rotate(155deg) saturate(1.35) contrast(1.1)}
+#handHudCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.cam-meta{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:8.5px;color:var(--mut);margin-top:5px;gap:4px;white-space:nowrap;overflow:hidden}
+.proj-badge{display:inline-block;margin-top:6px;padding:3px 8px;border:1px solid rgba(255,179,71,.48);background:rgba(255,179,71,.12);font-family:var(--mono);font-size:9.5px;color:var(--gold);letter-spacing:.04em}
 
 .orbit-tip{
   padding:8px 10px;border:1px solid var(--line-2);background:rgba(5,10,17,.58);
@@ -361,8 +362,8 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
     <a class="back-home" id="backHomeLink" href="./index.html?skip&scene=hub">← 星港主页</a>
     <div class="title-badge">
       <span class="mk"></span>
-      <span class="t-main">J.A.R.V.I.S. · AGI 元宇宙中枢</span>
-      <span class="t-sub">HOLO OS v4.0</span>
+      <span class="t-main">贾维斯 · AGI 元宇宙中枢</span>
+      <span class="t-sub">HOLO OS v4.5</span>
     </div>
   </div>
   <nav class="mode-tabs" id="modeTabs">
@@ -371,42 +372,47 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
     <button class="mode-tab" data-mode="swarm"><span class="m-idx">03</span><span>智能体与化身漫游</span><span class="m-en">SWARM &amp; AVATAR</span></button>
   </nav>
   <div class="hud-right">
+    <button class="hud-btn on" id="bloomToggleBtn" title="电影级 UnrealBloom 全息辉光">✨ 辉光</button>
     <button class="hud-btn" id="cleanHoloBtn" title="收起/展开侧栏 (快捷键 H)">👁️ 纯净全息</button>
-    <button class="hud-btn on" id="voiceToggleBtn" title="J.A.R.V.I.S. 中文语音播报">🗣️ 语音开</button>
+    <button class="hud-btn on" id="voiceToggleBtn" title="贾维斯中文语音播报">🗣️ 语音开</button>
     <button class="hud-btn" id="resetCamBtn" title="复位全景视角">⟲ 全景</button>
     <button class="hud-btn on" id="sfxBtn" title="空间声效 开/关">🔊 音效</button>
   </div>
 </header>
 
-<!-- 左侧精简导航 & 钢铁侠隔空手势模块 -->
+<!-- 左侧精简导航 & MediaPipe 21点隔空手势模块 -->
 <aside class="left-rail" id="leftRail">
   <div class="glass-card">
     <div class="sec-label"><span>CONSTELLATIONS · 文明星域</span><span class="sub" id="filterCount">88 STARS</span></div>
     <div class="cluster-pills" id="clusterPills"></div>
     <div class="sec-label" style="margin-top:9px"><span>LOCATE · 坐标锁定</span><span class="sub">中/EN</span></div>
     <div class="search-wrap">
-      <input class="search-inp" id="starSearch" placeholder="搜索星辰（临沂 / 洗砚池 / 女王）" autocomplete="off">
+      <input class="search-inp" id="starSearch" placeholder="搜索星辰或作品（樱花 / 洗砚池 / 安心答）" autocomplete="off">
       <button class="search-clr" id="starSearchClr" title="清空">✕</button>
     </div>
     <div class="search-drop" id="searchDrop"></div>
     <div class="action-row" style="margin-top:8px">
-      <button class="mini-btn" id="gestureBtn">🖐️ 隔空手势</button>
+      <button class="mini-btn" id="gestureBtn" title="开启本地摄像头 MediaPipe 21点骨骼追踪">🖐️ 真机手势</button>
+      <button class="mini-btn" id="gestureDemoBtn" title="免摄像头自动演示 21 点骨骼四类手势">🤖 骨骼演示</button>
+    </div>
+    <div class="action-row" style="margin-top:6px">
+      <button class="mini-btn warm" id="myProjectsQuickBtn">🪐 主人作品星环</button>
       <button class="mini-btn warm" id="jumpLinyiQuickBtn">🌀 临沂跃迁门</button>
     </div>
   </div>
 
   <div class="glass-card gesture-card" id="gestureCard">
-    <div class="sec-label"><span>OPTICAL HAND TRACKING</span><span class="sub" id="gestureState">ACTIVE</span></div>
+    <div class="sec-label"><span>MEDIAPIPE 21-DOF HAND</span><span class="sub" id="gestureState">ACTIVE</span></div>
     <div class="cam-box">
       <video id="camVideo" autoplay playsinline muted></video>
-      <div id="camReticle"></div>
+      <canvas id="handHudCanvas" width="224" height="126"></canvas>
     </div>
-    <div class="cam-meta"><span>在镜头前挥手可旋转星图</span><span id="camMotionVal">0%</span></div>
+    <div class="cam-meta"><span id="gestureHintText">🖐️环绕 · 🤏捏拉拆解 · ✊合拢 · ✌️奇点</span><span id="camMotionVal">21-PT</span></div>
   </div>
 
   <div class="orbit-tip">
     <b>左键拖拽</b> 360° 环绕 · <b>滚轮</b> 缩放<br>
-    <b>点击星辰/虫洞</b> 实时联动 · <b>H 键</b> 纯净全息
+    <b>点击作品卫星/星辰</b> 联动拆解 · <b>H 键</b> 纯净全息
   </div>
 </aside>
 
@@ -415,14 +421,15 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
   <div class="inspector-card" id="inspectorCard"></div>
 </aside>
 
-<!-- Mode 01: J.A.R.V.I.S. 中枢控制坞 -->
+<!-- Mode 01: 贾维斯中枢控制坞 -->
 <section class="bottom-dock on" id="jarvisDock">
   <div class="dock-panel">
     <div class="jarvis-line">
       <span class="jarvis-orb" id="jarvisOrb"></span>
-      <span class="jarvis-text" id="jarvisSubtitle">J.A.R.V.I.S. 在线：所有星图坐标与空间站遥测已同步，请下达全息指令。</span>
+      <span class="jarvis-text" id="jarvisSubtitle">贾维斯在线：所有星图坐标、个人作品星环与空间站遥测已同步，请下达全息指令。</span>
     </div>
     <div class="cmd-chips" id="jarvisCmdChips">
+      <button class="chip-btn" data-cmd="myProjects">🪐 主人作品星环</button>
       <button class="chip-btn" data-cmd="overdrive">🟡 鎏金奇点过载</button>
       <button class="chip-btn" data-cmd="scanLinyi">📡 扫描临沂文脉锚点</button>
       <button class="chip-btn" data-cmd="agiStages">🧬 推演五阶 AGI 觉醒</button>
@@ -431,7 +438,7 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
     </div>
     <div class="input-row">
       <button class="hud-btn" id="micBtn" title="使用浏览器语音输入指令">🎙️ 语音指令</button>
-      <input class="cmd-input" id="jarvisCmdInput" placeholder="输入指令（如：切换金色矩阵 / 推演AGI / 扫描临沂 / 打开造物炉）" autocomplete="off">
+      <input class="cmd-input" id="jarvisCmdInput" placeholder="输入指令（如：展示主人作品 / 拆解樱花长板 / 切换金色矩阵 / 扫描临沂）" autocomplete="off">
       <button class="primary-btn" id="jarvisCmdRun">⚡ 执行</button>
     </div>
   </div>
@@ -472,15 +479,24 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
 </div>
 
 <script src="./assets/lib/three.min.js"></script>
+<script src="./assets/lib/pp/CopyShader.js"></script>
+<script src="./assets/lib/pp/LuminosityHighPassShader.js"></script>
+<script src="./assets/lib/pp/EffectComposer.js"></script>
+<script src="./assets/lib/pp/ShaderPass.js"></script>
+<script src="./assets/lib/pp/RenderPass.js"></script>
+<script src="./assets/lib/pp/UnrealBloomPass.js"></script>
 <script src="./assets/lib/GLTFLoader.js"></script>
 <script src="./assets/lib/gsap.min.js"></script>
 <script>if(location.protocol==='file:'){document.write('<scr'+'ipt src="./assets/models/iss-glb.js"><\/scr'+'ipt><scr'+'ipt src="./assets/models/earth-tex.js"><\/scr'+'ipt><scr'+'ipt src="./assets/models/moon-tex.js"><\/scr'+'ipt><scr'+'ipt src="./assets/models/cloud-tex.js"><\/scr'+'ipt><scr'+'ipt src="./assets/tex/nebula-tex.js"><\/scr'+'ipt>');}</script>
-<script src="./assets/words/semantic-galaxy-data.js?v=4.0"></script>
+<script src="./assets/words/semantic-galaxy-data.js?v=4.5"></script>
+<script src="./assets/jarvis/jarvis-profile.js?v=4.5"></script>
+<script src="./assets/jarvis/jarvis-hand-tracker.js?v=4.5"></script>
 <script>
 (function () {
   'use strict';
 
   var G = window.SEMANTIC_GALAXY;
+  var PROFILE = window.JARVIS_PROFILE || { owner: 'Finn', projects: [] };
   if (!G || !window.THREE) {
     document.getElementById('nowebBanner').classList.add('show');
     return;
@@ -504,6 +520,30 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
   scene.fog = new THREE.FogExp2(0x04060b, 0.0036);
 
   var camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 450);
+
+  // ===== 电影级 UnrealBloom 全息辉光后处理 =====
+  var bloomEnabled = true;
+  var composer = null, bloomPass = null;
+  (function initPostProcessing() {
+    try {
+      if (THREE.EffectComposer && THREE.RenderPass && THREE.UnrealBloomPass && THREE.ShaderPass && THREE.CopyShader) {
+        composer = new THREE.EffectComposer(renderer);
+        composer.setPixelRatio(DPR);
+        composer.setSize(window.innerWidth, window.innerHeight);
+        composer.addPass(new THREE.RenderPass(scene, camera));
+        bloomPass = new THREE.UnrealBloomPass(
+          new THREE.Vector2(window.innerWidth, window.innerHeight),
+          0.52,
+          0.40,
+          0.72
+        );
+        composer.addPass(bloomPass);
+      }
+    } catch (err) {
+      composer = null;
+      bloomPass = null;
+    }
+  })();
 
   // ===== 工具函数 =====
   function getLinyiUrl() {
@@ -921,15 +961,20 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
     metaverseDeck.add(radarWaveMesh);
   })();
 
-  // ===== 中心 3D 钢铁侠 J.A.R.V.I.S. 全息神经核 =====
+  // ===== 中心 3D 贾维斯全息神经核 (含 3,600 粒子声波呼吸云) =====
   var jarvisCoreGroup = new THREE.Group();
   jarvisCoreGroup.position.set(0, 1.8, 0);
   scene.add(jarvisCoreGroup);
 
   var jarvisOverdrive = false;
+  var corePinchExpand = 0;
   var jarvisParts = {};
   var WAVE_COUNT = 128;
   var wavePositions = new Float32Array((WAVE_COUNT + 1) * 3);
+  var PARTICLE_COUNT = 3600;
+  var coreParticlePos = new Float32Array(PARTICLE_COUNT * 3);
+  var coreParticleDirs = new Float32Array(PARTICLE_COUNT * 3);
+  var coreParticleRadii = new Float32Array(PARTICLE_COUNT);
 
   (function buildJarvisCore() {
     var innerGeo = new THREE.SphereGeometry(1.15, 32, 24);
@@ -954,6 +999,38 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
     });
     var cage = new THREE.Mesh(new THREE.IcosahedronGeometry(2.95, 1), cageMat);
     jarvisCoreGroup.add(cage);
+
+    // 3,600 粒子斐波那契球面呼吸神经核 (致敬钢铁侠贾维斯立体意识体)
+    var goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    for (var pi = 0; pi < PARTICLE_COUNT; pi++) {
+      var y = 1 - (pi / (PARTICLE_COUNT - 1)) * 2;
+      var radiusAtY = Math.sqrt(Math.max(0, 1 - y * y));
+      var theta = goldenAngle * pi;
+      var dx = Math.cos(theta) * radiusAtY;
+      var dz = Math.sin(theta) * radiusAtY;
+      var baseR = 2.05 + ((pi * 17) % 100) / 100 * 1.55;
+      coreParticleDirs[pi * 3] = dx;
+      coreParticleDirs[pi * 3 + 1] = y;
+      coreParticleDirs[pi * 3 + 2] = dz;
+      coreParticleRadii[pi] = baseR;
+      coreParticlePos[pi * 3] = dx * baseR;
+      coreParticlePos[pi * 3 + 1] = y * baseR;
+      coreParticlePos[pi * 3 + 2] = dz * baseR;
+    }
+    var pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(coreParticlePos, 3));
+    var pMat = new THREE.PointsMaterial({
+      map: GLOW_WHITE,
+      color: 0x8fe9ff,
+      size: 0.14,
+      transparent: true,
+      opacity: 0.78,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    pMat.userDataKeepMap = true;
+    var neuralPoints = new THREE.Points(pGeo, pMat);
+    jarvisCoreGroup.add(neuralPoints);
 
     var gyro1 = new THREE.Mesh(
       new THREE.TorusGeometry(3.45, 0.045, 12, 96),
@@ -1004,10 +1081,107 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
 
     jarvisParts = {
       innerMat: innerMat, halo: halo, crystal: crystal, crystalMat: crystalMat,
-      cage: cage, cageMat: cageMat, gyro1: gyro1, gyro2: gyro2, gyro3: gyro3,
+      cage: cage, cageMat: cageMat, neuralPoints: neuralPoints, neuralPointsGeo: pGeo, neuralPointsMat: pMat,
+      gyro1: gyro1, gyro2: gyro2, gyro3: gyro3,
       tickPlane1: tickPlane1, tickMat1: tickMat1, tickPlane2: tickPlane2, tickMat2: tickMat2,
       waveGeo: waveGeo, waveMat: waveMat, coreLight: coreLight
     };
+  })();
+
+  // 3D 隔空手势全息准星精灵
+  var handReticleSprite = (function buildHandReticle() {
+    var c = document.createElement('canvas'); c.width = c.height = 128;
+    var x = c.getContext('2d');
+    x.translate(64, 64);
+    x.strokeStyle = 'rgba(255,179,71,0.95)';
+    x.lineWidth = 2.6;
+    x.beginPath(); x.arc(0, 0, 42, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = 'rgba(143,233,255,0.9)';
+    x.lineWidth = 1.8;
+    x.beginPath(); x.arc(0, 0, 22, 0, Math.PI * 2); x.stroke();
+    for (var i = 0; i < 4; i++) {
+      x.save(); x.rotate(i * Math.PI / 2);
+      x.fillStyle = '#ffb347';
+      x.fillRect(-1.5, -54, 3, 14);
+      x.restore();
+    }
+    var tex = new THREE.CanvasTexture(c);
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: tex, transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false
+    }));
+    sp.scale.setScalar(2.6);
+    sp.visible = false;
+    scene.add(sp);
+    return sp;
+  })();
+
+  // ===== 主人旗舰开源作品星环 (window.JARVIS_PROFILE · 6 颗可拆解卫星) =====
+  var projectOrbitGroup = new THREE.Group();
+  scene.add(projectOrbitGroup);
+  var projectNodes = {};
+  var projectHitMeshes = [];
+
+  (function buildCreatorProjectOrbit() {
+    if (!PROFILE.projects || !PROFILE.projects.length) return;
+
+    var trackRing = new THREE.Mesh(
+      new THREE.TorusGeometry(9.65, 0.032, 10, 112),
+      new THREE.MeshBasicMaterial({ color: 0xffb347, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending })
+    );
+    trackRing.rotation.x = Math.PI / 2;
+    trackRing.position.y = 3.75;
+    projectOrbitGroup.add(trackRing);
+
+    var planetGeo = new THREE.IcosahedronGeometry(0.68, 1);
+    var saturnGeo = new THREE.RingGeometry(0.95, 1.24, 36);
+    var hitGeo = new THREE.SphereGeometry(1.9, 10, 8);
+
+    PROFILE.projects.forEach(function (proj, idx) {
+      var colHex = new THREE.Color(proj.color || '#ffb347').getHex();
+      var px = Math.cos(proj.orbitAngle) * proj.orbitRadius;
+      var pz = Math.sin(proj.orbitAngle) * proj.orbitRadius;
+      var py = proj.orbitY || 3.8;
+
+      var nodeG = new THREE.Group();
+      nodeG.position.set(px, py, pz);
+      projectOrbitGroup.add(nodeG);
+
+      var mat = new THREE.MeshStandardMaterial({
+        color: colHex, emissive: colHex, emissiveIntensity: 0.95, roughness: 0.22, metalness: 0.45, flatShading: true
+      });
+      var core = new THREE.Mesh(planetGeo, mat);
+      nodeG.add(core);
+
+      var saturn = new THREE.Mesh(saturnGeo, new THREE.MeshBasicMaterial({
+        color: colHex, transparent: true, opacity: 0.78, side: THREE.DoubleSide, blending: THREE.AdditiveBlending
+      }));
+      saturn.rotation.set(Math.PI / 2 - 0.35, 0.2 * idx, 0);
+      nodeG.add(saturn);
+
+      var glow = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: GLOW_GOLD, color: colHex, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      glow.scale.setScalar(3.4);
+      nodeG.add(glow);
+
+      var lt = makeLabelTexture('🪐 ' + proj.name, proj.color, proj.en);
+      var label = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: lt.tex, transparent: true, opacity: 0.94, depthWrite: false
+      }));
+      label.scale.set(lt.aspect * 1.32, 1.32, 1);
+      label.position.set(0, 1.48, 0);
+      nodeG.add(label);
+
+      var hit = new THREE.Mesh(hitGeo, new THREE.MeshBasicMaterial({ visible: false }));
+      hit.userData.projectId = proj.id;
+      nodeG.add(hit);
+      projectHitMeshes.push(hit);
+
+      projectNodes[proj.id] = {
+        proj: proj, group: nodeG, core: core, saturn: saturn, glow: glow, label: label,
+        basePos: [px, py, pz], phase: idx * 1.05
+      };
+    });
   })();
 
   // 五阶 AGI 觉醒全息塔 (按需升起)
@@ -1403,12 +1577,16 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
 
   function handleCanvasClick() {
     raycaster.setFromCamera(pointerNdc, camera);
-    var targets = starHitMeshes.concat([portalHitMesh]);
+    var targets = projectHitMeshes.concat(starHitMeshes).concat([portalHitMesh]);
     var hits = raycaster.intersectObjects(targets, false);
     if (!hits.length) return;
     var obj = hits[0].object;
     if (obj.userData.isPortal) {
       triggerLinyiPortalJump();
+      return;
+    }
+    if (obj.userData.projectId) {
+      selectCreatorProject(obj.userData.projectId, true);
       return;
     }
     if (obj.userData.conceptId) {
@@ -1444,7 +1622,7 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
     }
   }
 
-  // ===== Mode 01: J.A.R.V.I.S. 中枢互动逻辑 =====
+  // ===== Mode 01: 贾维斯中枢互动逻辑 =====
   function setOverdriveState(on) {
     jarvisOverdrive = on;
     document.body.classList.toggle('overdrive-gold', on);
@@ -1455,6 +1633,7 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
     jarvisParts.crystalMat.color.setHex(on ? 0xffe09a : 0x9ef0ff);
     jarvisParts.crystalMat.emissive.setHex(on ? 0xb86200 : 0x0088cc);
     jarvisParts.cageMat.color.setHex(on ? 0xff9a54 : 0x67d8ff);
+    if (jarvisParts.neuralPointsMat) jarvisParts.neuralPointsMat.color.setHex(on ? 0xffcc4d : 0x8fe9ff);
     jarvisParts.gyro1.material.color.setHex(on ? 0xffcc4d : 0x8fe9ff);
     jarvisParts.gyro2.material.color.setHex(on ? 0xff7b39 : 0x3bc8ff);
     jarvisParts.waveMat.color.setHex(on ? 0xffd166 : 0x9ef4ff);
@@ -1464,6 +1643,121 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
     jarvisParts.tickMat2.needsUpdate = true;
     jarvisParts.coreLight.color.setHex(colHex);
     jarvisParts.coreLight.intensity = on ? 3.2 : 2.2;
+  }
+
+  function selectCreatorProject(projId, focusCam) {
+    var list = PROFILE.projects || [];
+    var proj = list.find(function (p) { return p.id === projId; }) || list[0];
+    if (!proj) return;
+    if (currentMode !== 'jarvis') setMode('jarvis');
+    clearDynamicFx();
+    agiSpireGroup.visible = false;
+    SFX.select();
+
+    var pHex = new THREE.Color(proj.color || '#ffb347').getHex();
+    var pNode = projectNodes[proj.id];
+    Object.keys(projectNodes).forEach(function (pid) {
+      var pn = projectNodes[pid];
+      var sel = pid === proj.id;
+      pn.core.scale.setScalar(sel ? 1.55 : 1.0);
+      pn.glow.scale.setScalar(sel ? 5.2 : 3.2);
+      pn.glow.material.opacity = sel ? 1.0 : 0.65;
+    });
+
+    if (pNode) {
+      addVerticalBeam(pNode.basePos, pHex, 14);
+      addBezierEnergyArc([0, 1.8, 0], pNode.basePos, pHex, 2.4, true, 0.07);
+      if (focusCam) {
+        glideCameraTo([pNode.basePos[0] * 0.45, pNode.basePos[1] * 0.6 + 1.2, pNode.basePos[2] * 0.45], 26);
+      }
+    }
+    jarvisSpeak('已调取主人旗舰作品「' + proj.name + '」，可一键进入四层工程全息拆解。');
+    renderCreatorProjectInspector(proj);
+  }
+
+  function dissectCreatorProject(proj) {
+    if (!proj) return;
+    setMode('forge', true);
+    explodeAmount = 0;
+    var bp = {
+      key: proj.id,
+      isPreset: true,
+      isCreatorProject: true,
+      projectRef: proj,
+      title: '🪐 ' + proj.name,
+      archetype: proj.archetype || 'maker_dome',
+      palette: proj.palette || [proj.color || '#8fe9ff', '#ffb347', '#6ef3c5'],
+      customLayers: proj.layers,
+      conceptA: { id: '创造', word: PROFILE.owner || 'Finn', cluster: 'tech' },
+      conceptB: { id: '人工智能', word: proj.en, cluster: 'tech' },
+      desc: proj.summary,
+      law: (proj.layers && proj.layers[0]) ? (proj.layers[0] + ' × ' + proj.layers[1]) : '模块化全栈确定性架构',
+      agent: proj.badge || '独立开源旗舰工程',
+      params: { ringCount: 4, droneCount: 16 }
+    };
+    currentWorldBlueprint = bp;
+    buildForgedWorld3D(bp);
+    clearDynamicFx();
+    var pNode = projectNodes[proj.id];
+    var pHex = new THREE.Color(proj.color || '#ffb347').getHex();
+    if (pNode) addBezierEnergyArc(pNode.basePos, [0, 0.4, 0], pHex, 2.6, true, 0.085);
+
+    SFX.forge();
+    glideCameraTo([0, 0.9, 0], 22, 0.28, 1.14);
+    renderForgeDock();
+    renderForgeInspector(bp);
+
+    var proxy = { v: 0 };
+    if (window.gsap) {
+      gsap.to(proxy, {
+        v: 0.88, duration: 0.95, ease: 'power3.out',
+        onUpdate: function () { applyExplodeAmount(proxy.v); },
+        onComplete: function () { renderForgeInspector(bp); }
+      });
+    } else {
+      applyExplodeAmount(0.88);
+      renderForgeInspector(bp);
+    }
+    jarvisSpeak('正在全息拆解「' + proj.name + '」四层真实工程架构！你也可用双指捏拉或握拳合拢它。');
+  }
+
+  function renderCreatorProjectInspector(proj) {
+    var liveHref = proj.liveUrl === './' ? getLinyiUrl() : proj.liveUrl;
+    var html = '' +
+      '<div class="insp-eyebrow"><span style="color:' + esc(proj.color) + '">CREATOR ORBIT</span><span>' + esc(PROFILE.handle || '') + '</span></div>' +
+      '<div class="insp-title">🪐 ' + esc(proj.name) + '</div>' +
+      '<div class="insp-en">' + esc(proj.en) + ' · ' + esc(PROFILE.owner || 'Finn') + '</div>' +
+      '<div class="proj-badge">🏆 ' + esc(proj.badge) + '</div>' +
+      '<div class="insp-desc warm">' + esc(proj.summary) + '</div>' +
+      '<button class="primary-btn warm" id="dissectProjectBtn" style="width:100%;margin-top:10px">🔧 全息拆解该项目 4 层架构</button>' +
+      '<div class="action-row" style="margin-top:7px">' +
+        '<a class="mini-btn" href="' + esc(liveHref) + '" target="_blank" rel="noopener" style="text-decoration:none">▶ 在线运行</a>' +
+        '<a class="mini-btn" href="' + esc(proj.repoUrl) + '" target="_blank" rel="noopener" style="text-decoration:none">★ GitHub 源码</a>' +
+      '</div>' +
+      '<div class="sec-label" style="margin-top:11px"><span>4-LAYER ARCHITECTURE · 工程分层</span></div>' +
+      '<div class="nn-list">';
+    (proj.layers || []).forEach(function (ly) {
+      html += '<div class="nn-item" style="cursor:default"><div class="nn-l"><span class="nn-dot" style="background:' + esc(proj.color) + '"></span><span>' + esc(ly) + '</span></div></div>';
+    });
+    html += '</div><div class="sec-label" style="margin-top:11px"><span>6 颗代表作卫星 · 点击切换</span></div><div class="nn-list">';
+    (PROFILE.projects || []).forEach(function (p, idx) {
+      var isCur = p.id === proj.id;
+      html += '<div class="nn-item" data-proj="' + esc(p.id) + '" style="' + (isCur ? 'border-color:' + esc(p.color) + ';background:rgba(255,179,71,.12)' : '') + '">' +
+        '<div class="nn-l"><span class="nn-dot" style="background:' + esc(p.color) + '"></span><span>0' + (idx + 1) + ' ' + esc(p.name) + '</span></div>' +
+        '<span class="nn-score" style="color:' + esc(p.color) + '">' + (isCur ? 'LOCKED' : 'ORBIT') + '</span></div>';
+    });
+    html += '</div>';
+
+    var card = document.getElementById('inspectorCard');
+    card.innerHTML = html;
+    document.getElementById('dissectProjectBtn').addEventListener('click', function () {
+      dissectCreatorProject(proj);
+    });
+    card.querySelectorAll('[data-proj]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        selectCreatorProject(el.getAttribute('data-proj'), true);
+      });
+    });
   }
 
   function selectJarvisStar(id, focusCam) {
@@ -1504,10 +1798,24 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
     var q = String(cmdKeyOrText || '').trim();
     if (!q) return;
 
+    // 尝试优先匹配「拆解 + 某个代表作」或直接提代表作名称
+    if (PROFILE.projects && PROFILE.projects.length && q !== 'myProjects') {
+      var matchedProj = PROFILE.projects.find(function (p) {
+        var shortKey = p.name.slice(0, 2);
+        return q.indexOf(p.name) !== -1 || (shortKey && q.indexOf(shortKey) !== -1 && !/临沂/.test(shortKey)) || q.toLowerCase().indexOf(p.en.toLowerCase().split(' ')[0]) !== -1;
+      });
+      if (matchedProj) {
+        if (/拆解|剖析|架构|造物/.test(q)) dissectCreatorProject(matchedProj);
+        else selectCreatorProject(matchedProj.id, true);
+        return;
+      }
+    }
+
     // 关键词自然语言映射
     var cmd = q;
-    if (q !== 'overdrive' && q !== 'scanLinyi' && q !== 'agiStages' && q !== 'pulseAll' && q !== 'lockPortal') {
-      if (/金|过载|矩阵|奇点|火|红/.test(q)) cmd = 'overdrive';
+    if (q !== 'myProjects' && q !== 'overdrive' && q !== 'scanLinyi' && q !== 'agiStages' && q !== 'pulseAll' && q !== 'lockPortal') {
+      if (/作品|项目|名片|星环|主人|代表作|github/i.test(q)) cmd = 'myProjects';
+      else if (/金|过载|矩阵|奇点|火|红/.test(q)) cmd = 'overdrive';
       else if (/临沂|文脉|故乡|洗砚|银雀|扫描/.test(q)) cmd = 'scanLinyi';
       else if (/进化|觉醒|agi|阶段|大脑/i.test(q)) cmd = 'agiStages';
       else if (/脉冲|激活|全量|神经/.test(q)) cmd = 'pulseAll';
@@ -1530,10 +1838,25 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
       b.classList.toggle('active', b.getAttribute('data-cmd') === cmd);
     });
 
-    if (cmd === 'overdrive') {
+    if (cmd === 'myProjects') {
+      if (currentMode !== 'jarvis') setMode('jarvis');
+      clearDynamicFx();
+      agiSpireGroup.visible = false;
+      SFX.radar();
+      (PROFILE.projects || []).forEach(function (p) {
+        var pn = projectNodes[p.id];
+        if (!pn) return;
+        var ph = new THREE.Color(p.color || '#ffb347').getHex();
+        addVerticalBeam(pn.basePos, ph, 13);
+        addBezierEnergyArc([0, 1.8, 0], pn.basePos, ph, 2.1, true, 0.055);
+      });
+      glideCameraTo([0, 2.4, 0], 29, 0.35, 1.12);
+      if (PROFILE.projects && PROFILE.projects[0]) renderCreatorProjectInspector(PROFILE.projects[0]);
+      jarvisSpeak('已点亮主人 6 颗开源旗舰作品卫星！点击任一作品即可在线运行或进行四层全息拆解。');
+    } else if (cmd === 'overdrive') {
       setOverdriveState(!jarvisOverdrive);
       SFX.forge();
-      jarvisSpeak(jarvisOverdrive ? '已切换至鎏金 AGI 奇点矩阵，算力输出提升至 300%。' : '已回归经典青色 J.A.R.V.I.S. 全息观测状态。');
+      jarvisSpeak(jarvisOverdrive ? '已切换至鎏金 AGI 奇点矩阵，算力输出提升至 300%。' : '已回归经典青色贾维斯全息观测状态。');
       if (jarvisOverdrive) {
         clearDynamicFx();
         ['人工智能', '大模型', '涌现', '创造', '临沂大学'].forEach(function (id) {
@@ -1880,12 +2203,13 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
       swarmLayer.add(dMesh);
     }
 
-    // 5. 战甲级拆解指引标签 (Explode Callouts)
+    // 5. 战甲级拆解指引标签 (Explode Callouts - 支持代表作自定义 4 层工程架构)
+    var clList = (bp.customLayers && bp.customLayers.length === 4) ? bp.customLayers : null;
     var layerDefs = [
-      { name: '01 底座地基层 · SUBSTRATE', y: -0.9, col: bp.palette[0] || '#8fe9ff' },
-      { name: '02 核心建筑层 · ARCHITECTURE', y: 1.5, col: bp.palette[1] || '#ff9a54' },
-      { name: '03 星环能量层 · ENERGY FIELD', y: 2.8, col: bp.palette[2] || '#6ef3c5' },
-      { name: '04 智能体生态层 · AGI SWARM', y: 4.1, col: '#ffb347' }
+      { name: clList ? clList[0] : '01 底座地基层 · SUBSTRATE', y: -0.9, col: bp.palette[0] || '#8fe9ff' },
+      { name: clList ? clList[1] : '02 核心建筑层 · ARCHITECTURE', y: 1.5, col: bp.palette[1] || '#ff9a54' },
+      { name: clList ? clList[2] : '03 星环能量层 · ENERGY FIELD', y: 2.8, col: bp.palette[2] || '#6ef3c5' },
+      { name: clList ? clList[3] : '04 智能体生态层 · AGI SWARM', y: 4.1, col: '#ffb347' }
     ];
     calloutGroup.visible = false;
     layerDefs.forEach(function (ld, idx) {
@@ -1996,17 +2320,27 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
   }
 
   function renderForgeInspector(bp) {
+    var projRef = bp.isCreatorProject ? bp.projectRef : null;
+    var liveHref = projRef ? (projRef.liveUrl === './' ? getLinyiUrl() : projRef.liveUrl) : '';
     var html = '' +
-      '<div class="insp-eyebrow"><span style="color:var(--gold)">METAVERSE BLUEPRINT</span><span>' + (bp.isPreset ? 'CURATED' : 'PROCEDURAL') + '</span></div>' +
+      '<div class="insp-eyebrow"><span style="color:var(--gold)">' + (projRef ? 'CREATOR ARCHITECTURE' : 'METAVERSE BLUEPRINT') + '</span><span>' + (projRef ? '4-LAYER DISSECT' : (bp.isPreset ? 'CURATED' : 'PROCEDURAL')) + '</span></div>' +
       '<div class="insp-title">' + esc(bp.title) + '</div>' +
-      '<div class="insp-en">融合基因：' + esc(bp.conceptA.word) + ' × ' + esc(bp.conceptB.word) + (bp.bridge ? ' · 桥接奇点：' + esc(bp.bridge.word) + ' (' + (bp.bridgeScore * 100).toFixed(0) + '%)' : '') + '</div>' +
+      '<div class="insp-en">' + (projRef ? ('工程印记：' + esc(bp.conceptA.word) + ' · ' + esc(bp.conceptB.word)) : ('融合基因：' + esc(bp.conceptA.word) + ' × ' + esc(bp.conceptB.word) + (bp.bridge ? ' · 桥接奇点：' + esc(bp.bridge.word) + ' (' + (bp.bridgeScore * 100).toFixed(0) + '%)' : ''))) + '</div>' +
+      (projRef && projRef.badge ? '<div class="proj-badge">🏆 ' + esc(projRef.badge) + '</div>' : '') +
       '<div class="insp-desc warm">' + esc(bp.desc) + '</div>' +
-      '<div class="spec-grid">' +
-        '<div class="spec-box"><div class="spec-k">SPACE LAW · 空间物理法则</div><div class="spec-v">' + esc(bp.law) + '</div></div>' +
-        '<div class="spec-box"><div class="spec-k">RESIDENT AGI · 常驻数字生命</div><div class="spec-v">' + esc(bp.agent) + '</div></div>' +
-      '</div>' +
+      (projRef ? (
+        '<div class="action-row" style="margin-top:8px">' +
+          '<a class="mini-btn warm" href="' + esc(liveHref) + '" target="_blank" rel="noopener" style="text-decoration:none">▶ 在线运行作品</a>' +
+          '<a class="mini-btn" href="' + esc(projRef.repoUrl) + '" target="_blank" rel="noopener" style="text-decoration:none">★ GitHub 源码</a>' +
+        '</div>'
+      ) : (
+        '<div class="spec-grid">' +
+          '<div class="spec-box"><div class="spec-k">SPACE LAW · 空间物理法则</div><div class="spec-v">' + esc(bp.law) + '</div></div>' +
+          '<div class="spec-box"><div class="spec-k">RESIDENT AGI · 常驻数字生命</div><div class="spec-v">' + esc(bp.agent) + '</div></div>' +
+        '</div>'
+      )) +
       '<div class="explode-box">' +
-        '<div class="explode-head"><span>🔧 战甲级全息结构拆解</span><span id="explodePct">' + Math.round(explodeAmount * 100) + '%</span></div>' +
+        '<div class="explode-head"><span>🔧 战甲级全息结构拆解 (支持双指捏拉)</span><span id="explodePct">' + Math.round(explodeAmount * 100) + '%</span></div>' +
         '<input type="range" min="0" max="100" value="' + Math.round(explodeAmount * 100) + '" class="explode-slider" id="explodeSlider">' +
         '<div class="action-row">' +
           '<button class="mini-btn warm" id="toggleExplodeBtn">' + (explodeAmount > 0.5 ? '🧲 一键合拢战甲' : '🔧 一键全息拆解') + '</button>' +
@@ -2198,7 +2532,7 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
   }
 
   // ===== 模式切换主控 =====
-  function setMode(mode) {
+  function setMode(mode, skipDefaultForge) {
     currentMode = mode;
     if (mode !== 'swarm' && pilotMode) togglePilotMode(false);
     document.querySelectorAll('.mode-tab').forEach(function (b) {
@@ -2209,6 +2543,7 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
     document.getElementById('swarmDock').classList.toggle('on', mode === 'swarm');
 
     jarvisCoreGroup.visible = (mode !== 'forge');
+    projectOrbitGroup.visible = (mode === 'jarvis');
     forgeStageGroup.visible = (mode === 'forge');
     swarmGroup.visible = (mode === 'swarm');
     agiSpireGroup.visible = false;
@@ -2221,7 +2556,7 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
         starNodes[sid].glow.material.opacity = 0.42;
         starNodes[sid].label.material.opacity = 0.56;
       });
-      runForgeWorld(forgeSlotA, forgeSlotB, false);
+      if (!skipDefaultForge) runForgeWorld(forgeSlotA, forgeSlotB, false);
     } else if (mode === 'swarm') {
       var val = document.getElementById('swarmInput').value;
       deploySwarmMission(val || G.SENTENCE_PRESETS[0].text, false);
@@ -2267,13 +2602,25 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
       var t = q.trim().toLowerCase();
       clr.classList.toggle('show', !!t);
       if (!t) { drop.classList.remove('open'); drop.innerHTML = ''; return; }
-      var matches = G.concepts.filter(function (c) {
+      var projMatches = (PROFILE.projects || []).filter(function (p) {
+        return p.name.toLowerCase().indexOf(t) !== -1 || p.en.toLowerCase().indexOf(t) !== -1;
+      }).slice(0, 4);
+      var starMatches = G.concepts.filter(function (c) {
         return c.word.toLowerCase().indexOf(t) !== -1 || c.en.toLowerCase().indexOf(t) !== -1;
-      }).slice(0, 8);
-      drop.innerHTML = matches.map(function (c) {
+      }).slice(0, 6);
+      var rows = projMatches.map(function (p) {
+        return '<div class="s-item" data-pid="' + esc(p.id) + '"><span>🪐 ' + esc(p.name) + '</span><small style="color:var(--gold)">代表作</small></div>';
+      }).concat(starMatches.map(function (c) {
         return '<div class="s-item" data-sid="' + esc(c.id) + '"><span>' + esc(c.word) + '</span><small>' + esc(G.clusterMap[c.cluster].name) + '</small></div>';
-      }).join('');
-      drop.classList.toggle('open', matches.length > 0);
+      }));
+      drop.innerHTML = rows.join('');
+      drop.classList.toggle('open', rows.length > 0);
+      drop.querySelectorAll('[data-pid]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          selectCreatorProject(el.getAttribute('data-pid'), true);
+          drop.classList.remove('open');
+        });
+      });
       drop.querySelectorAll('[data-sid]').forEach(function (el) {
         el.addEventListener('click', function () {
           onStarClicked(el.getAttribute('data-sid'));
@@ -2284,82 +2631,114 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
     inp.addEventListener('input', function () { renderDrop(inp.value); });
     inp.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') {
-        var first = drop.querySelector('[data-sid]');
-        if (first) { onStarClicked(first.getAttribute('data-sid')); drop.classList.remove('open'); }
+        var firstP = drop.querySelector('[data-pid]');
+        var firstS = drop.querySelector('[data-sid]');
+        if (firstP) { selectCreatorProject(firstP.getAttribute('data-pid'), true); drop.classList.remove('open'); }
+        else if (firstS) { onStarClicked(firstS.getAttribute('data-sid')); drop.classList.remove('open'); }
       }
     });
     clr.addEventListener('click', function () { inp.value = ''; renderDrop(''); });
+    document.getElementById('myProjectsQuickBtn').addEventListener('click', function () { runJarvisCommand('myProjects'); });
     document.getElementById('jumpLinyiQuickBtn').addEventListener('click', triggerLinyiPortalJump);
   })();
 
-  // ===== 钢铁侠摄像头隔空手势操控 (安全容错) =====
-  var gestureActive = false, camStream = null, prevFrameData = null, gestureRaf = null;
-  var camOffCanvas = document.createElement('canvas'); camOffCanvas.width = 48; camOffCanvas.height = 36;
-  var camOffCtx = camOffCanvas.getContext('2d');
-
-  function stopGestureTracking() {
-    gestureActive = false;
-    document.getElementById('gestureCard').classList.remove('on');
-    document.getElementById('gestureBtn').textContent = '🖐️ 隔空手势';
-    if (gestureRaf) cancelAnimationFrame(gestureRaf);
-    if (camStream) {
-      try { camStream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {}
-      camStream = null;
+  // ===== MediaPipe 21点骨骼手势追踪 + 免摄像头自动骨骼演示 =====
+  var handReticleNdc = { x: 0, y: 0, active: false };
+  var handTracker = window.JarvisHandTracker ? window.JarvisHandTracker.create({
+    videoEl: document.getElementById('camVideo'),
+    canvasEl: document.getElementById('handHudCanvas'),
+    basePath: './assets/lib/mediapipe/',
+    onPalmOrbit: function (dx, dy, px, py) {
+      if (pilotMode) return;
+      stopCamTweens();
+      desiredSpherical.theta -= dx * 3.6;
+      desiredSpherical.phi = Math.max(0.32, Math.min(2.25, desiredSpherical.phi + dy * 2.3));
+    },
+    onPinchExplode: function (pct) {
+      corePinchExpand = pct;
+      if (currentMode === 'forge') {
+        applyExplodeAmount(pct);
+      }
+    },
+    onFistSnap: function () {
+      SFX.lock();
+      corePinchExpand = 0;
+      if (currentMode === 'forge' && explodeAmount > 0.02) {
+        var proxy = { v: explodeAmount };
+        if (window.gsap) {
+          gsap.to(proxy, {
+            v: 0, duration: 0.48, ease: 'power3.out',
+            onUpdate: function () { applyExplodeAmount(proxy.v); },
+            onComplete: function () { if (currentWorldBlueprint) renderForgeInspector(currentWorldBlueprint); }
+          });
+        } else {
+          applyExplodeAmount(0);
+          if (currentWorldBlueprint) renderForgeInspector(currentWorldBlueprint);
+        }
+      }
+      var sub = document.getElementById('jarvisSubtitle');
+      if (sub) sub.textContent = '✊ 握拳磁吸锁定：四层全息工程结构已精密合拢。';
+    },
+    onPeaceOverdrive: function () {
+      runJarvisCommand('overdrive');
+    },
+    onTelemetry: function (info) {
+      var stEl = document.getElementById('gestureState');
+      var valEl = document.getElementById('camMotionVal');
+      if (stEl) stEl.textContent = info.mode === 'demo' ? 'SIM 21-DOF' : 'LIVE 21-DOF';
+      if (valEl) valEl.textContent = info.gesture;
+      handReticleNdc.x = info.palmX * 2 - 1;
+      handReticleNdc.y = -(info.palmY * 2 - 1);
+      handReticleNdc.active = true;
     }
-    prevFrameData = null;
+  }) : null;
+
+  function refreshGestureButtons() {
+    var mode = handTracker ? handTracker.getMode() : 'off';
+    document.getElementById('gestureCard').classList.toggle('on', mode !== 'off');
+    var camBtn = document.getElementById('gestureBtn');
+    var demoBtn = document.getElementById('gestureDemoBtn');
+    camBtn.textContent = mode === 'camera' ? '✕ 关闭真机' : '🖐️ 真机手势';
+    camBtn.classList.toggle('warm', mode === 'camera');
+    demoBtn.textContent = mode === 'demo' ? '✕ 停止演示' : '🤖 骨骼演示';
+    demoBtn.classList.toggle('warm', mode === 'demo');
+    if (mode === 'off') {
+      handReticleNdc.active = false;
+      handReticleSprite.visible = false;
+      corePinchExpand = 0;
+    }
   }
 
   document.getElementById('gestureBtn').addEventListener('click', function () {
-    if (gestureActive) { stopGestureTracking(); return; }
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      showToast('当前浏览器不支持摄像头手势，已保留鼠标拖拽操控');
+    if (!handTracker) return;
+    if (handTracker.getMode() === 'camera') {
+      handTracker.stop();
+      refreshGestureButtons();
       return;
     }
-    navigator.mediaDevices.getUserMedia({ video: { width: 160, height: 120 } }).then(function (stream) {
-      camStream = stream;
-      var vid = document.getElementById('camVideo');
-      vid.srcObject = stream;
-      gestureActive = true;
-      document.getElementById('gestureCard').classList.add('on');
-      document.getElementById('gestureBtn').textContent = '✕ 关闭手势';
-      jarvisSpeak('光学手势追踪已激活，在镜头前挥手即可隔空旋转星图。');
-
-      function trackMotion() {
-        if (!gestureActive) return;
-        gestureRaf = requestAnimationFrame(trackMotion);
-        if (vid.readyState < 2) return;
-        camOffCtx.drawImage(vid, 0, 0, 48, 36);
-        var img = camOffCtx.getImageData(0, 0, 48, 36).data;
-        if (prevFrameData) {
-          var sumX = 0, sumY = 0, weight = 0;
-          for (var y = 0; y < 36; y++) {
-            for (var x = 0; x < 48; x++) {
-              var idx = (y * 48 + x) * 4;
-              var diff = Math.abs(img[idx] - prevFrameData[idx]) + Math.abs(img[idx + 1] - prevFrameData[idx + 1]);
-              if (diff > 48) {
-                sumX += (47 - x) * diff; // 镜像坐标
-                sumY += y * diff;
-                weight += diff;
-              }
-            }
-          }
-          var pct = Math.min(100, Math.round(weight / 450));
-          document.getElementById('camMotionVal').textContent = pct + '%';
-          if (weight > 4200 && !pilotMode) {
-            var cx = sumX / weight / 48; // 0..1
-            var cy = sumY / weight / 36; // 0..1
-            var ret = document.getElementById('camReticle');
-            ret.style.left = (cx * 100).toFixed(1) + '%';
-            ret.style.top = (cy * 100).toFixed(1) + '%';
-            desiredSpherical.theta += (cx - 0.5) * 0.048;
-            desiredSpherical.phi = Math.max(0.35, Math.min(2.2, desiredSpherical.phi + (cy - 0.5) * 0.025));
-          }
-        }
-        prevFrameData = new Uint8ClampedArray(img);
-      }
-      trackMotion();
+    showToast('正在加载本地 MediaPipe 21点骨骼引擎…');
+    handTracker.startCamera().then(function () {
+      document.getElementById('camVideo').style.opacity = '0.56';
+      refreshGestureButtons();
+      jarvisSpeak('本地 MediaPipe 二十一点骨骼追踪已激活：张掌环绕、双指拆解、握拳合拢、剪刀手切换奇点。');
     }).catch(function () {
-      showToast('未检测到摄像头权限，可用鼠标或快捷键操控全息视图');
+      refreshGestureButtons();
+      showToast('未检测到摄像头权限，已为你保留「🤖 骨骼演示」免摄体验');
+    });
+  });
+
+  document.getElementById('gestureDemoBtn').addEventListener('click', function () {
+    if (!handTracker) return;
+    if (handTracker.getMode() === 'demo') {
+      handTracker.stop();
+      refreshGestureButtons();
+      return;
+    }
+    document.getElementById('camVideo').style.opacity = '0';
+    handTracker.startDemo().then(function () {
+      refreshGestureButtons();
+      SFX.radar();
+      jarvisSpeak('已启动二十一点全息手势骨骼自动推演：依次演示张掌环绕、双指卡尺拆解、握拳磁吸合拢与剪刀手奇点充能。');
     });
   });
 
@@ -2396,6 +2775,12 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
   document.getElementById('modeTabs').addEventListener('click', function (e) {
     var btn = e.target.closest('[data-mode]');
     if (btn) setMode(btn.getAttribute('data-mode'));
+  });
+  document.getElementById('bloomToggleBtn').addEventListener('click', function () {
+    bloomEnabled = !bloomEnabled;
+    var b = document.getElementById('bloomToggleBtn');
+    b.textContent = bloomEnabled ? '✨ 辉光' : '✨ 辉光关';
+    b.classList.toggle('on', bloomEnabled);
   });
   document.getElementById('cleanHoloBtn').addEventListener('click', function () {
     document.body.classList.toggle('clean-holo');
@@ -2477,12 +2862,13 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    if (composer) composer.setSize(window.innerWidth, window.innerHeight);
   });
 
   // ===== 初始启动 =====
   setMode('jarvis');
   setTimeout(function () {
-    jarvisSpeak('欢迎回到星港全息中枢，我是贾维斯。所有临沂与星际三维坐标已上线。', true);
+    jarvisSpeak('欢迎回到星港全息中枢，我是贾维斯。主人旗舰作品星环与临沂三维坐标已全量上线。', true);
   }, 300);
 
   // ===== 60fps 主渲染循环 =====
@@ -2516,15 +2902,19 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
       radarWaveMesh.material.opacity = 0;
     }
 
-    // 3. J.A.R.V.I.S. 中心全息核动画 + 声波调制
+    // 3. 贾维斯中心全息核动画 + 3,600 粒子声波呼吸云 + 声波环调制
     if (jarvisCoreGroup.visible) {
       var speedMul = jarvisOverdrive ? 2.2 : 1.0;
+      var pinchScale = 1 + corePinchExpand * 0.42;
       jarvisParts.crystal.rotation.y += dt * 0.55 * speedMul;
       jarvisParts.crystal.rotation.x += dt * 0.28 * speedMul;
       jarvisParts.cage.rotation.y -= dt * 0.32 * speedMul;
+      jarvisParts.cage.scale.setScalar(pinchScale);
       jarvisParts.gyro1.rotation.z += dt * 0.7 * speedMul;
       jarvisParts.gyro2.rotation.x += dt * 0.48 * speedMul;
       jarvisParts.gyro3.rotation.y -= dt * 0.42 * speedMul;
+      jarvisParts.gyro1.scale.setScalar(1 + corePinchExpand * 0.28);
+      jarvisParts.gyro2.scale.setScalar(1 + corePinchExpand * 0.36);
       jarvisParts.tickPlane1.rotation.z += dt * 0.25 * speedMul;
       jarvisParts.tickPlane2.rotation.z -= dt * 0.18 * speedMul;
 
@@ -2538,6 +2928,35 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
         wavePositions[w * 3 + 2] = Math.sin(ang) * waveR;
       }
       jarvisParts.waveGeo.attributes.position.needsUpdate = true;
+
+      if (jarvisParts.neuralPoints && jarvisParts.neuralPointsGeo) {
+        jarvisParts.neuralPoints.rotation.y += dt * 0.18 * speedMul;
+        var pWaveAmp = (speaking ? 0.42 : (jarvisOverdrive ? 0.28 : 0.14)) + corePinchExpand * 0.55;
+        var pExpand = 1 + corePinchExpand * 0.65;
+        var pFreqT = t * (speaking ? 5.2 : 2.1);
+        for (var k = 0; k < PARTICLE_COUNT; k++) {
+          var i3 = k * 3;
+          var ux = coreParticleDirs[i3];
+          var uy = coreParticleDirs[i3 + 1];
+          var uz = coreParticleDirs[i3 + 2];
+          var harmonic = Math.sin(ux * 4.5 + pFreqT) * Math.cos(uy * 4.5 - pFreqT * 0.8) + Math.sin(uz * 6.0 + pFreqT * 1.3) * 0.5;
+          var rNow = coreParticleRadii[k] * pExpand + harmonic * pWaveAmp;
+          coreParticlePos[i3] = ux * rNow;
+          coreParticlePos[i3 + 1] = uy * rNow;
+          coreParticlePos[i3 + 2] = uz * rNow;
+        }
+        jarvisParts.neuralPointsGeo.attributes.position.needsUpdate = true;
+      }
+    }
+
+    // 3.5 主人代表作卫星轨道微动
+    if (projectOrbitGroup.visible) {
+      Object.keys(projectNodes).forEach(function (pid) {
+        var pn = projectNodes[pid];
+        pn.group.position.y = pn.basePos[1] + Math.sin(t * 1.35 + pn.phase) * 0.26;
+        pn.core.rotation.y += dt * 0.65;
+        pn.saturn.rotation.z += dt * 0.85;
+      });
     }
 
     // 4. 元宇宙造物炉动态 (旋转 + 群星/无人机环绕 + 过载浮空)
@@ -2670,7 +3089,22 @@ body.clean-holo .bottom-dock{width:min(720px,92vw)}
       camera.lookAt(camTarget);
     }
 
-    renderer.render(scene, camera);
+    // 9. 隔空手势三维全息准星投影
+    if (handReticleNdc.active && !pilotMode) {
+      handReticleSprite.visible = true;
+      _tmpV.set(handReticleNdc.x, handReticleNdc.y, 0.5).unproject(camera);
+      _tmpV.sub(camera.position).normalize();
+      handReticleSprite.position.copy(camera.position).addScaledVector(_tmpV, 16);
+      handReticleSprite.material.rotation += dt * 1.4;
+    } else {
+      handReticleSprite.visible = false;
+    }
+
+    if (bloomEnabled && composer) {
+      composer.render(dt);
+    } else {
+      renderer.render(scene, camera);
+    }
   }
   animate();
 })();
