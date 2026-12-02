@@ -1,15 +1,15 @@
 <div align="center">
 
-# 🌌 贾维斯 · 实体机神中枢 × 临沂城市空间图鉴 (TITAN CORE v5.0)
+# 🌌 贾维斯 · 全息神经元意识中枢 × 临沂城市空间图鉴 (NEURAL OS v6.0)
 
-**重工业 PBR 三维机械生命体（贾维斯 × 550W MOSS 双态融合）× 临沂千年文脉 3D 交互图鉴**
+**漫威级立体神经元意识球体（60FPS 六态骨骼手势 · Function Calling · WebSerial 硬件同步）**
 
-[![Live 3D · 贾维斯实体机神](https://img.shields.io/badge/🌌_LIVE_3D-贾维斯实体机神_v5.0-00E5FF?style=for-the-badge&labelColor=0A0F1A)](https://xiao44119-sketch.github.io/waytoagi-linyi-3d/galaxy.html)
-[![Live 3D · 临沂空间图鉴](https://img.shields.io/badge/🏙️_LIVE_3D-临沂_3D_空间图鉴-FF9A54?style=for-the-badge&labelColor=0A0F1A)](https://xiao44119-sketch.github.io/waytoagi-linyi-3d/)
+[![Live 3D · 贾维斯全息中枢](https://img.shields.io/badge/🌌_LIVE_3D-贾维斯神经元中枢_v6.0-FFBE55?style=for-the-badge&labelColor=0A0F1A)](https://xiao44119-sketch.github.io/waytoagi-linyi-3d/galaxy.html)
+[![Live 3D · 临沂空间图鉴](https://img.shields.io/badge/🏙️_LIVE_3D-临沂_3D_空间图鉴-38E2FF?style=for-the-badge&labelColor=0A0F1A)](https://xiao44119-sketch.github.io/waytoagi-linyi-3d/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38BDF8?style=for-the-badge&labelColor=0A0F1A)](./LICENSE)
-[![WebSerial + MediaPipe](https://img.shields.io/badge/WebSerial_&_21--DOF-软硬一体空间中枢-FF243C?style=for-the-badge&labelColor=0A0F1A)](#architecture)
+[![WebSerial + MediaPipe](https://img.shields.io/badge/60FPS_21--PT_Hand-六态手势_&_硬件串口同步-FF9D2E?style=for-the-badge&labelColor=0A0F1A)](#architecture)
 
-*Built for **WaytoAGI · 万物皆可交互** & **HackFlows 青岛黑客松** — 告别半透明词云虚影，以真实 Three.js PBR 重金属反射（PMREM）、10 叶片物理伺服光圈、12 瓣液压黑钛外骨骼、棘轮撞针能量舱、大模型 Function Calling 与原生 WebSerial 硬件串口桥，打造可亲手剥离与对话的浏览器三维机械生命体。*
+*致敬漫威《钢铁侠》与《复联2》托尼实验室中的贾维斯三维意识矩阵：以多面体琥珀晶核、320 根立体突触神经束、18 片弧面全息皮质切片与分段星轨弧环构筑「虚拟实体化」生命体，支持 60FPS 本地 MediaPipe 六态手势、大模型 Function Calling 与 WebSerial 物理硬件双向同步。*
 
 </div>
 
@@ -17,9 +17,9 @@
 
 ## ✨ Live Previews (Real 60fps WebGL Captures)
 
-| 🔴 TITAN CORE v5.0 · 550W MOSS Crimson Aperture & Heavy Titanium Crown | ✈️ Orbital Backdrop & Spatial Stargate |
+| 🟡 NEURAL OS v6.0 · Marvel Golden Neural Matrix & 3D Index Laser | ✈️ Orbital Spaceport & Spatial Atlas |
 | :---: | :---: |
-| ![TITAN CORE v5.0 550W MOSS State](./docs/preview-titan-v5.png) | ![Avatar Flight Past ISS](./docs/preview-avatar-iss.png) |
+| ![Jarvis v6.0 Marvel Neural Sphere](./docs/preview-neural-v6.png) | ![Avatar Flight Past ISS](./docs/preview-avatar-iss.png) |
 
 | 🔧 Holo-Forge · 4-Layer Exploded Diorama | 🏙️ Real OSM Linyi 3D City Atlas · Bamboo Excavation × GLSL Ink Pond |
 | :---: | :---: |

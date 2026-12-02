@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>星港 · 贾维斯实体机神中枢 | TITAN CORE v5.0</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,4 58,19 58,45 32,60 6,45 6,19' fill='%23070b12' stroke='%2300e5ff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%2300e5ff'/%3E%3C/svg%3E">
+<title>贾维斯 · 全息神经元意识中枢 | NEURAL OS v6.0</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23050811' stroke='%23ffbe55' stroke-width='2.5' stroke-dasharray='12 5'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ffaa33'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./assets/logo.css">
 <style>
 @font-face{font-family:'Space Grotesk';src:url('./assets/fonts/sg-700.woff2') format('woff2');font-weight:700;font-display:swap}
@@ -13,526 +13,307 @@
 @font-face{font-family:'Space Mono';src:url('./assets/fonts/sm-700.woff2') format('woff2');font-weight:700;font-display:swap}
 
 :root{
-  --bg:#030509;
-  --fg:#eaf8ff;
-  --fg-dim:#8aa9b8;
-  --mut:#526d7c;
-  --accent:#00e5ff;
-  --accent-soft:rgba(0,229,255,.22);
-  --accent-glow:rgba(0,229,255,.42);
-  --brass:#e0a34e;
-  --panel:rgba(6,11,18,.78);
+  --bg:#04070e;
+  --fg:#f6fbff;
+  --fg-2:#b8cedc;
+  --mut:#688496;
+  --gold:#ffbe55;
+  --gold-line:rgba(255,190,85,.32);
+  --gold-soft:rgba(255,190,85,.14);
+  --cyan:#38e2ff;
+  --cyan-line:rgba(56,226,255,.28);
+  --glass:rgba(7,12,22,.84);
   --sans:'Space Grotesk','PingFang SC','Hiragino Sans GB',-apple-system,sans-serif;
   --mono:'Space Mono','SF Mono',ui-monospace,Menlo,monospace;
-  --snap:cubic-bezier(.16,1,.3,1);
+  --ease:cubic-bezier(.16,1,.3,1);
 }
 
-body.moss-overdrive{
-  --accent:#ff243c;
-  --accent-soft:rgba(255,36,60,.26);
-  --accent-glow:rgba(255,36,60,.52);
-  --brass:#ff9d2e;
+body[data-spectrum="cyan"]{
+  --gold:#38e2ff;
+  --gold-line:rgba(56,226,255,.36);
+  --gold-soft:rgba(56,226,255,.15);
+}
+body[data-spectrum="crimson"]{
+  --gold:#ff4d5e;
+  --gold-line:rgba(255,77,94,.38);
+  --gold-soft:rgba(255,77,94,.16);
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--sans);-webkit-font-smoothing:antialiased;user-select:none}
 button,input,select,a{font-family:inherit;color:inherit}
 
-/* ===== 3D 视口 & 电影级头盔光学暗角层 ===== */
-#titanCanvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;cursor:crosshair}
-#titanCanvas:active{cursor:grabbing}
+#neuralCanvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;cursor:grab}
+#neuralCanvas:active{cursor:grabbing}
 
-.visor-vignette{
-  position:fixed;inset:0;z-index:2;pointer-events:none;
-  background:
-    radial-gradient(95% 82% at 50% 47%,transparent 52%,rgba(2,4,9,.76) 100%),
-    repeating-linear-gradient(to bottom,rgba(0,229,255,.014) 0 1px,transparent 1px 3px);
-  transition:box-shadow .4s var(--snap);
-}
-body.moss-overdrive .visor-vignette{
-  box-shadow:inset 0 0 110px rgba(255,24,48,.22);
+.ambient-vignette{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(92% 85% at 50% 46%,transparent 52%,rgba(2,5,11,.82) 100%);
 }
 
-.impact-flash{
-  position:fixed;inset:0;z-index:70;pointer-events:none;opacity:0;
-  background:radial-gradient(circle at 50% 48%,rgba(255,255,255,.55),var(--accent-soft) 42%,transparent 75%);
-  transition:opacity .28s ease-out;
-}
-.impact-flash.on{opacity:1;transition:none}
-
-.warp-flash{
-  position:fixed;inset:0;z-index:90;pointer-events:none;opacity:0;
-  background:radial-gradient(circle at 50% 50%,#fff,rgba(255,157,46,.85) 38%,rgba(0,229,255,.4) 72%,transparent 100%);
-  transition:opacity .42s ease;
-}
-.warp-flash.on{opacity:1}
-
-/* ===== 头盔面甲视差舞台 (纯 2D 位移保证 100% 精准点击，绝不因 -Z 深度遮挡顶栏按钮) ===== */
-.visor-stage{
-  position:fixed;inset:0;z-index:20;pointer-events:none;
-  will-change:transform;
-}
-.brand-plate .b-tag{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--brass);letter-spacing:.12em;padding-left:8px;border-left:1px solid rgba(255,255,255,.2);white-space:nowrap}
-
-/* 面甲四角重工弧形框线 */
-.visor-arc{position:absolute;width:68px;height:42px;border:1.5px solid var(--accent-soft);pointer-events:none;transition:border-color .35s}
-.visor-arc::after{content:"";position:absolute;width:10px;height:10px;background:var(--accent);opacity:.75;transition:background .35s}
-.va-tl{top:14px;left:16px;border-right:0;border-bottom:0;transform:skewX(-14deg)}
-.va-tl::after{top:-2px;left:-2px;width:14px;height:2px}
-.va-tr{top:14px;right:16px;border-left:0;border-bottom:0;transform:skewX(14deg)}
-.va-tr::after{top:-2px;right:-2px;width:14px;height:2px}
-.va-bl{bottom:14px;left:16px;border-right:0;border-top:0;transform:skewX(14deg)}
-.va-bl::after{bottom:-2px;left:-2px;width:14px;height:2px}
-.va-br{bottom:14px;right:16px;border-left:0;border-top:0;transform:skewX(-14deg)}
-.va-br::after{bottom:-2px;right:-2px;width:14px;height:2px}
-
-/* ===== 顶部战术面甲横梁 ===== */
-.visor-top{
-  position:absolute;top:0;left:0;right:0;z-index:30;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:14px 24px;
-  background:linear-gradient(180deg,rgba(3,6,11,.9) 0%,rgba(3,6,11,.35) 75%,transparent 100%);
-}
-.visor-top > *{pointer-events:auto}
-
-.vt-left{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.chamfer-btn{
-  position:relative;display:inline-flex;align-items:center;gap:6px;
-  padding:7px 13px;border:1px solid var(--accent-soft);
-  background:rgba(7,14,24,.78);color:#dff7ff;text-decoration:none;
-  font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;
-  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
-  cursor:pointer;transition:.2s var(--snap);white-space:nowrap;
-}
-.chamfer-btn:hover{border-color:var(--accent);color:#fff;background:rgba(0,229,255,.14);transform:translateY(-1px)}
-body.moss-overdrive .chamfer-btn:hover{background:rgba(255,36,60,.18)}
-.chamfer-btn.active{border-color:var(--accent);color:#fff;background:var(--accent-soft);box-shadow:0 0 18px var(--accent-glow)}
-.chamfer-btn.brass{border-color:rgba(224,163,78,.48);color:#ffeac8;background:rgba(224,163,78,.12)}
-.chamfer-btn.brass:hover{border-color:var(--brass);background:rgba(224,163,78,.24)}
-
-.brand-plate{
-  display:flex;align-items:center;gap:9px;padding:6px 14px;
-  border-left:3px solid var(--accent);background:rgba(7,13,22,.76);
-  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);
-  transition:border-color .35s;
-}
-.brand-plate .mk{width:15px;height:15px;background:var(--accent);-webkit-mask:var(--logo-src) center/contain no-repeat;mask:var(--logo-src) center/contain no-repeat;transition:background .35s}
-.brand-plate .b-cn{font-size:13px;font-weight:700;letter-spacing:.04em;color:#fff;white-space:nowrap}
-.brand-plate .b-tag{font-family:var(--mono);font-size:9.5px;color:var(--brass);letter-spacing:.12em;padding-left:8px;border-left:1px solid rgba(255,255,255,.12);white-space:nowrap}
-
-/* 顶部中央实时偏航罗盘刻度带 */
-.compass-strip{
-  display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;
-  min-width:185px;
-}
-.compass-track{
-  width:185px;height:16px;overflow:hidden;position:relative;
-  border-bottom:1px solid var(--accent-soft);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);
-  mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);
-}
-.compass-ticks{
-  position:absolute;top:1px;left:0;white-space:nowrap;
-  font-family:var(--mono);font-size:9.5px;color:#b8d8e8;letter-spacing:.2em;
-}
-.compass-readout{
-  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--accent);
-  transition:color .35s;
-}
-
-.vt-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
-
-/* ===== 光标跟随战术准星铭牌 (悬停 3D 零件时瞬时解码浮现) ===== */
-.cursor-tag{
-  position:fixed;left:0;top:0;z-index:45;pointer-events:none;
-  padding:6px 11px;background:rgba(4,9,16,.9);border-left:2.5px solid var(--accent);
-  border-top:1px solid var(--accent-soft);border-right:1px solid var(--accent-soft);border-bottom:1px solid var(--accent-soft);
-  clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%);
-  opacity:0;transform:translate3d(18px,-14px,0) scale(.94);
-  transition:opacity .14s ease,transform .14s ease;
-}
-.cursor-tag.on{opacity:1;transform:translate3d(18px,-14px,0) scale(1)}
-.ct-title{font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap}
-.ct-hint{font-family:var(--mono);font-size:9px;color:var(--brass);letter-spacing:.08em;margin-top:2px}
-
-/* ===== 左上侧紧凑手势全息悬浮窗 (与右侧战术翼面对称，绝不遮挡底部操控坞) ===== */
-.hand-visor{
-  position:absolute;left:24px;top:76px;width:236px;pointer-events:none;
-  padding:10px 11px;background:var(--panel);border:1px solid var(--accent-soft);
-  border-left:3px solid var(--accent);
-  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-  transform:translateX(-280px) skewX(-2deg);opacity:0;
-  transition:transform .38s var(--snap),opacity .3s ease;
-}
-.hand-visor.on{pointer-events:auto;transform:translateX(0) skewX(0);opacity:1}
-.hv-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9.5px;color:var(--accent);letter-spacing:.1em;margin-bottom:6px}
-.cam-box{position:relative;width:100%;height:124px;background:radial-gradient(circle at 50% 50%,#08182b 0%,#03070e 100%);border:1px solid var(--accent-soft);overflow:hidden}
-#camVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.52;filter:hue-rotate(155deg) saturate(1.3) contrast(1.12)}
-#handHudCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.hv-foot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;color:var(--fg-dim);margin-top:5px;white-space:nowrap}
-
-/* ===== 右侧激光切角战术翼面 (默认完全收起不挡 3D 主角，触发时弹射展开！) ===== */
-.tactical-wing{
-  position:absolute;top:76px;right:24px;width:332px;max-height:calc(100vh - 210px);
-  pointer-events:none;opacity:0;
-  transform:translateX(370px) skewY(-2.5deg);
-  transition:transform .42s var(--snap),opacity .32s ease;
-}
-.tactical-wing.open{
-  pointer-events:auto;opacity:1;
-  transform:translateX(0) skewY(0);
-}
-.wing-body{
-  position:relative;padding:15px 16px;background:rgba(5,10,18,.84);
-  border:1px solid var(--accent-soft);border-right:3px solid var(--accent);
-  clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-  box-shadow:-18px 24px 48px rgba(0,0,0,.62);
-  overflow-y:auto;max-height:calc(100vh - 210px);
-}
-.wing-laser{
-  position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--accent),var(--brass));
-  animation:laserSweep .55s var(--snap);
-}
-@keyframes laserSweep{from{transform:scaleX(0);transform-origin:right}to{transform:scaleX(1);transform-origin:right}}
-
-.w-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--accent)}
-.w-close{border:0;background:transparent;color:var(--fg-dim);font-family:var(--mono);font-size:11px;cursor:pointer;padding:2px 6px}
-.w-close:hover{color:#fff}
-.w-title{font-size:19px;font-weight:700;color:#fff;margin-top:6px;line-height:1.25}
-.w-sub{font-family:var(--mono);font-size:10px;color:var(--brass);letter-spacing:.08em;margin-top:4px}
-.w-badge{display:inline-block;margin-top:8px;padding:3px 9px;border:1px solid rgba(224,163,78,.55);background:rgba(224,163,78,.14);font-family:var(--mono);font-size:9.5px;color:#ffe6be}
-.w-desc{margin-top:10px;padding:9px 11px;border-left:2px solid var(--accent);background:rgba(255,255,255,.035);font-size:12px;line-height:1.62;color:#d6eef8}
-
-.layer-stack{margin-top:11px;display:flex;flex-direction:column;gap:5px}
-.layer-item{
+/* ===== 顶部轻量化全息横梁 (零遮挡、自适应窄屏) ===== */
+.holo-header{
+  position:fixed;top:0;left:0;right:0;z-index:30;
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:7px 10px;background:rgba(9,18,30,.72);border:1px solid rgba(0,229,255,.14);
-  font-size:11.5px;color:#e6f7ff;
-  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+  padding:11px 18px;
+  background:linear-gradient(180deg,rgba(4,7,14,.92) 0%,rgba(4,7,14,.4) 78%,transparent 100%);
+  pointer-events:none;
 }
-.layer-item i{width:6px;height:6px;background:var(--accent);display:inline-block;flex-shrink:0}
+.holo-header > *{pointer-events:auto}
 
-.wing-actions{display:flex;gap:7px;margin-top:12px}
-.wing-actions .chamfer-btn{flex:1;justify-content:center;padding:9px 10px;font-size:11.5px}
+.hh-left{display:flex;align-items:center;gap:8px;min-width:0}
+.holo-btn{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 11px;
+  border:1px solid var(--gold-line);background:rgba(8,14,26,.82);
+  color:#eef8ff;text-decoration:none;font-family:var(--mono);font-size:10.5px;font-weight:700;
+  border-radius:4px;cursor:pointer;transition:.18s var(--ease);white-space:nowrap;
+}
+.holo-btn:hover{border-color:var(--gold);background:var(--gold-soft);color:#fff}
+.holo-btn.active{border-color:var(--gold);background:var(--gold-soft);color:var(--gold);box-shadow:0 0 14px var(--gold-soft)}
+.holo-btn.cyan{border-color:var(--cyan-line);color:#bdf4ff}
+.holo-btn.cyan:hover{border-color:var(--cyan);background:rgba(56,226,255,.14)}
 
-/* LLM / WebSerial 表单控件 */
-.cfg-field{margin-top:9px;display:flex;flex-direction:column;gap:4px}
-.cfg-field label{font-family:var(--mono);font-size:9.5px;color:var(--fg-dim);letter-spacing:.08em}
-.cfg-inp{
-  width:100%;padding:7px 9px;border:1px solid var(--accent-soft);
-  background:rgba(3,7,13,.88);color:#fff;font-family:var(--mono);font-size:11px;outline:none;
+.title-chip{
+  display:flex;align-items:center;gap:8px;padding:5px 12px;
+  border-left:2.5px solid var(--gold);background:rgba(8,14,24,.75);
 }
-.cfg-inp:focus{border-color:var(--accent)}
-.serial-log{
-  margin-top:9px;height:96px;overflow-y:auto;padding:7px 9px;
-  background:#02050a;border:1px solid var(--accent-soft);
-  font-family:var(--mono);font-size:10px;line-height:1.55;color:#7ceeff;
-}
+.title-chip .mk{width:14px;height:14px;background:var(--gold);-webkit-mask:var(--logo-src) center/contain no-repeat;mask:var(--logo-src) center/contain no-repeat;flex-shrink:0}
+.title-chip .t-cn{font-size:13px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.title-chip .t-fps{font-family:var(--mono);font-size:9.5px;color:var(--cyan);padding-left:8px;border-left:1px solid rgba(255,255,255,.14);white-space:nowrap}
 
-/* ===== 底部中央重工斜切主操控台 (Tactical Mech Deck) ===== */
-.mech-deck{
-  position:absolute;left:50%;bottom:16px;transform:translateX(-50%);
-  width:min(740px,calc(100vw - 48px));pointer-events:auto;
-  padding:12px 16px 13px;
-  background:linear-gradient(180deg,rgba(6,12,21,.84),rgba(4,8,15,.92));
-  border:1px solid var(--accent-soft);border-top:2px solid var(--accent);
-  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-  box-shadow:0 20px 55px rgba(0,0,0,.72);
-  transition:border-color .35s;
-}
+.hh-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 
-/* 实时声波律动柱 + 贾维斯/MOSS 字幕 */
-.voice-strip{
-  display:flex;align-items:center;gap:12px;padding-bottom:9px;margin-bottom:9px;
-  border-bottom:1px solid rgba(255,255,255,.08);
+/* ===== 左上角精巧手势骨骼窗 (与底部完全隔离，绝不重叠) ===== */
+.hand-hud-card{
+  position:fixed;top:62px;left:18px;z-index:26;width:216px;
+  padding:8px 9px;background:var(--glass);border:1px solid var(--gold-line);
+  border-left:2.5px solid var(--gold);border-radius:6px;
+  opacity:0;pointer-events:none;transform:translateX(-240px);
+  transition:transform .32s var(--ease),opacity .25s ease;
 }
-.wave-bars{display:flex;align-items:center;gap:2px;height:18px;flex-shrink:0}
-.wave-bars i{
-  display:block;width:2.5px;height:4px;background:var(--accent);
-  transition:height .07s ease,background .35s;
-}
-.jarvis-speech{
-  flex:1;font-size:12.5px;font-weight:500;color:#effbff;line-height:1.45;
-  overflow:hidden;text-overflow:ellipsis;
-}
-.persona-tag{
-  font-family:var(--mono);font-size:9px;letter-spacing:.12em;padding:2px 7px;
-  border:1px solid var(--accent-soft);color:var(--accent);flex-shrink:0;
+.hand-hud-card.on{opacity:1;pointer-events:auto;transform:translateX(0)}
+.hhc-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--gold);margin-bottom:5px}
+.cam-stage{position:relative;width:100%;height:112px;background:#040a14;border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+#camVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.48}
+#handHudCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.hhc-legend{
+  margin-top:5px;display:grid;grid-template-columns:1fr 1fr;gap:2px 6px;
+  font-size:9.5px;color:var(--fg-2);line-height:1.4;
 }
 
-/* 四大机神物理姿态切换刀片 */
-.posture-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px}
-.posture-blade{
-  position:relative;padding:8px 10px;text-align:left;cursor:pointer;
-  background:rgba(10,19,32,.68);border:1px solid rgba(255,255,255,.1);
-  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
-  transition:.2s var(--snap);
+/* ===== 右侧全息浮动抽屉 (严格限高分区：桌面端在右上、手机竖屏在顶部上半区，100% 绝不碰到底部栏！) ===== */
+.holo-drawer{
+  position:fixed;top:62px;right:18px;z-index:28;width:324px;
+  max-height:calc(100vh - 228px);
+  background:var(--glass);border:1px solid var(--gold-line);border-top:2px solid var(--gold);
+  border-radius:8px;padding:13px 14px;overflow-y:auto;
+  box-shadow:0 18px 44px rgba(0,0,0,.65);
+  opacity:0;pointer-events:none;transform:translateY(-10px) scale(.97);
+  transition:opacity .24s var(--ease),transform .28s var(--ease);
 }
-.posture-blade:hover{border-color:var(--accent-soft);background:rgba(0,229,255,.09);transform:translateY(-1px)}
-.posture-blade.active{
-  border-color:var(--accent);
-  background:linear-gradient(115deg,var(--accent-soft),rgba(8,16,28,.85));
-  box-shadow:inset 0 0 18px var(--accent-soft);
-}
-.pb-key{font-family:var(--mono);font-size:9px;color:var(--accent);letter-spacing:.1em;display:block}
-.pb-name{font-size:12px;font-weight:700;color:#fff;margin-top:2px;display:block;white-space:nowrap}
+.holo-drawer.open{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
 
-/* 动态上下文机械控制槽（在解构态显示液压剥离推杆，在装填态显示棘轮拨盘与撞针点火！） */
-.tactile-bay{
-  display:none;align-items:center;gap:9px;padding:8px 11px;margin-bottom:9px;
-  background:rgba(3,7,13,.76);border:1px solid var(--accent-soft);
-}
-.tactile-bay.on{display:flex}
-.tb-label{font-family:var(--mono);font-size:10px;color:var(--brass);letter-spacing:.08em;white-space:nowrap}
-.mech-slider{flex:1;accent-color:var(--accent);cursor:ew-resize}
-.pod-readout{
-  flex:1;text-align:center;font-size:12px;font-weight:700;color:#fff;
-  font-family:var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-.pod-readout small{font-family:var(--mono);color:var(--brass);margin-right:6px}
+.hd-head{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9.5px;color:var(--gold);letter-spacing:.1em}
+.hd-close{border:0;background:rgba(255,255,255,.08);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;cursor:pointer}
+.hd-close:hover{background:var(--gold-soft)}
+.hd-title{font-size:16.5px;font-weight:700;color:#fff;margin-top:6px}
+.hd-desc{font-size:11.5px;color:var(--fg-2);line-height:1.55;margin-top:6px}
 
-/* 自然语言神经指令输入栏 */
-.cmd-bar{display:flex;gap:7px;align-items:center}
-.cmd-inp{
-  flex:1;min-width:0;padding:8px 12px;border:1px solid rgba(255,255,255,.15);
-  background:rgba(2,6,12,.86);color:#f2fcff;font-size:12px;outline:none;
-  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
-  transition:border-color .2s;
-}
-.cmd-inp:focus{border-color:var(--accent)}
+.ctrl-block{margin-top:10px;padding:9px 10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);border-radius:6px}
+.ctrl-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--gold);margin-bottom:6px}
+.holo-range{width:100%;accent-color:var(--gold);cursor:pointer}
 
-/* 纯净检视态 (H键) */
-body.clean-visor .visor-top,
-body.clean-visor .mech-deck,
-body.clean-visor .tactical-wing,
-body.clean-visor .hand-visor{opacity:0;pointer-events:none}
+.pill-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.pill-card{
+  padding:8px 9px;background:rgba(10,18,32,.78);border:1px solid rgba(255,255,255,.1);
+  border-radius:5px;cursor:pointer;text-align:left;transition:.16s;
+}
+.pill-card:hover,.pill-card.active{border-color:var(--gold);background:var(--gold-soft)}
+.pill-card b{display:block;font-size:11.5px;color:#fff}
+.pill-card small{display:block;font-size:9.5px;color:var(--fg-2);margin-top:2px}
+
+.proj-list{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.proj-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:8px 10px;background:rgba(9,16,28,.82);border:1px solid rgba(255,255,255,.09);border-radius:5px;
+}
+.proj-row b{font-size:12px;color:#fff;display:block}
+.proj-row span{font-size:10px;color:var(--gold)}
+.proj-links{display:flex;gap:5px;flex-shrink:0}
+.proj-links a{padding:4px 8px;font-size:10px;font-family:var(--mono);text-decoration:none;border:1px solid var(--gold-line);border-radius:4px;color:#eef8ff}
+.proj-links a:hover{border-color:var(--gold);background:var(--gold-soft)}
+
+.cfg-row{margin-top:8px;display:flex;flex-direction:column;gap:3px}
+.cfg-row label{font-family:var(--mono);font-size:9px;color:var(--fg-2)}
+.cfg-inp{width:100%;padding:6px 8px;background:#030710;border:1px solid var(--gold-line);border-radius:4px;color:#fff;font-family:var(--mono);font-size:11px;outline:none}
+.serial-box{margin-top:7px;height:72px;overflow-y:auto;padding:6px 8px;background:#02050b;border:1px solid rgba(255,255,255,.1);font-family:var(--mono);font-size:9.5px;color:var(--cyan);line-height:1.5}
+
+/* ===== 底部紧凑全息主控台 (全宽单/双行字幕，绝不挤成竖条！) ===== */
+.holo-dock{
+  position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:25;
+  width:min(680px,calc(100vw - 24px));
+  padding:10px 13px;background:var(--glass);
+  border:1px solid var(--gold-line);border-radius:10px;
+  box-shadow:0 16px 40px rgba(0,0,0,.68);
+}
+
+.speech-row{
+  display:flex;align-items:center;gap:9px;margin-bottom:8px;
+}
+.pulse-dot{
+  width:9px;height:9px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 10px var(--gold);flex-shrink:0;
+}
+.pulse-dot.speaking{animation:dotBeat .45s ease-in-out infinite alternate}
+@keyframes dotBeat{from{transform:scale(.8)}to{transform:scale(1.45)}}
+
+.speech-text{
+  flex:1;min-width:0;font-size:12px;line-height:1.42;color:#f2f9ff;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+
+.mod-tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;
+}
+.mod-btn{
+  padding:6px 6px;border:1px solid rgba(255,255,255,.12);background:rgba(10,18,32,.72);
+  border-radius:5px;font-size:11.5px;font-weight:600;color:#dcecf8;
+  cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:.16s;
+}
+.mod-btn:hover{border-color:var(--gold-line);color:#fff}
+.mod-btn.active{border-color:var(--gold);background:var(--gold-soft);color:var(--gold)}
+
+.input-bar{display:flex;gap:6px;align-items:center}
+.cmd-input{
+  flex:1;min-width:0;padding:7px 11px;border:1px solid rgba(255,255,255,.16);
+  background:rgba(3,7,14,.9);border-radius:5px;color:#fff;font-size:12px;outline:none;
+}
+.cmd-input:focus{border-color:var(--gold)}
 
 .toast{
-  position:fixed;top:68px;left:50%;transform:translateX(-50%) translateY(-10px);z-index:85;
-  padding:7px 16px;border:1px solid var(--accent);background:rgba(4,10,18,.94);
-  font-family:var(--mono);font-size:11px;color:#fff;opacity:0;pointer-events:none;
-  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
-  transition:.22s var(--snap);
+  position:fixed;top:60px;left:50%;transform:translateX(-50%) translateY(-8px);z-index:80;
+  padding:6px 14px;background:rgba(5,10,19,.95);border:1px solid var(--gold);border-radius:5px;
+  font-family:var(--mono);font-size:11px;color:#fff;opacity:0;pointer-events:none;transition:.2s;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-.noweb-banner{position:fixed;inset:0;z-index:99;display:none;align-items:center;justify-content:center;background:#030509;text-align:center;padding:30px}
-.noweb-banner.show{display:flex}
+/* ===== 窄屏与手机竖屏精准分区适配 (彻底杜绝任何叠框！) ===== */
+@media (max-width:760px){
+  .holo-header{flex-wrap:wrap;padding:8px 10px;gap:6px}
+  .title-chip .t-fps{display:none}
+  .hh-right{width:100%;justify-content:space-between;gap:4px}
+  .hh-right .holo-btn{flex:1;justify-content:center;padding:5px 6px;font-size:10px}
 
-@media (max-width:980px){
-  .compass-strip{display:none}
-  .brand-plate .b-tag{display:none}
-}
-@media (max-width:820px){
-  .visor-top{flex-wrap:wrap;padding:10px 12px}
-  .vt-right{width:100%;overflow-x:auto;padding-bottom:2px}
-  .posture-grid{grid-template-columns:repeat(2,1fr)}
-  .tactical-wing{top:auto;bottom:230px;left:12px;right:12px;width:auto;max-height:36vh}
-  .hand-visor{display:none}
+  .hand-hud-card{top:88px;left:10px;width:168px;padding:6px}
+  .cam-stage{height:86px}
+  .hhc-legend{font-size:8.5px}
+
+  /* 抽屉严格限制在上半区，底部留出 178px 给主控台，100% 零遮挡重叠！ */
+  .holo-drawer{
+    top:88px;left:10px;right:10px;width:auto;
+    max-height:calc(100vh - 275px);
+  }
+
+  .holo-dock{bottom:8px;width:calc(100vw - 16px);padding:8px 10px}
+  .mod-btn{font-size:10.5px;padding:6px 4px}
 }
 </style>
 </head>
-<body>
-<canvas id="titanCanvas"></canvas>
-<div class="visor-vignette"></div>
-<div class="impact-flash" id="impactFlash"></div>
-<div class="warp-flash" id="warpFlash"></div>
+<body data-spectrum="amber">
+<canvas id="neuralCanvas"></canvas>
+<div class="ambient-vignette"></div>
 
-<!-- 光标悬停 3D 机械部件动态准星铭牌 -->
-<div class="cursor-tag" id="cursorTag">
-  <div class="ct-title" id="ctTitle">01 伺服光学主眼</div>
-  <div class="ct-hint" id="ctHint">CLICK TO INTERACT</div>
-</div>
-
-<!-- 第一人称机甲面甲视差舞台 -->
-<div class="visor-stage" id="visorStage">
-  <span class="visor-arc va-tl"></span>
-  <span class="visor-arc va-tr"></span>
-  <span class="visor-arc va-bl"></span>
-  <span class="visor-arc va-br"></span>
-
-  <!-- 顶部战术横梁 -->
-  <header class="visor-top">
-    <div class="vt-left">
-      <a class="chamfer-btn" id="backHomeLink" href="./index.html?skip&scene=hub">← 星港主页</a>
-      <div class="brand-plate">
-        <span class="mk"></span>
-        <span class="b-cn">贾维斯 · 实体机神中枢</span>
-        <span class="b-tag" id="versionBadge">TITAN CORE v5.0</span>
-      </div>
+<!-- 顶部轻量全息栏 -->
+<header class="holo-header">
+  <div class="hh-left">
+    <a class="holo-btn" id="backHomeLink" href="./index.html?skip&scene=hub">← 星港</a>
+    <div class="title-chip">
+      <span class="mk"></span>
+      <span class="t-cn">贾维斯 · 全息神经中枢</span>
+      <span class="t-fps" id="fpsBadge">60 FPS</span>
     </div>
+  </div>
+  <div class="hh-right">
+    <button class="holo-btn" id="camHandBtn">🖐️ 真机手势</button>
+    <button class="holo-btn" id="simHandBtn">🤖 骨骼演示</button>
+    <button class="holo-btn cyan" id="spectrumBtn">✨ 暖金光谱</button>
+    <button class="holo-btn" id="soundBtn">🔊 语音</button>
+  </div>
+</header>
 
-    <div class="compass-strip">
-      <div class="compass-track">
-        <div class="compass-ticks" id="compassTicks">N · · 030 · · 060 · · E · · 120 · · 150 · · S · · 210 · · 240 · · W · · 300 · · 330 · · N · · 030 · · 060</div>
-      </div>
-      <div class="compass-readout" id="servoReadout">AZM +000.0° // ELV +008.0° // IRIS F/1.8</div>
-    </div>
+<!-- 左上角 21 点手势追踪视窗 -->
+<aside class="hand-hud-card" id="handHudCard">
+  <div class="hhc-top"><span id="handModeLabel">21-PT HAND</span><span id="handGestureText">READY</span></div>
+  <div class="cam-stage">
+    <video id="camVideo" autoplay playsinline muted></video>
+    <canvas id="handHudCanvas" width="208" height="112"></canvas>
+  </div>
+  <div class="hhc-legend">
+    <span>🖐️ 张掌：散开皮质</span>
+    <span>👌 捏合：无级缩放</span>
+    <span>✊ 握拳：瞬间聚能</span>
+    <span>☝️ 食指：全息激光</span>
+    <span>✌️ 剪刀：切换光谱</span>
+    <span>👋 挥手：切换模块</span>
+  </div>
+</aside>
 
-    <div class="vt-right">
-      <button class="chamfer-btn" id="gestureCamBtn" title="开启本地摄像头 MediaPipe 21点骨骼手势">🖐️ 真机手势</button>
-      <button class="chamfer-btn" id="gestureSimBtn" title="免摄像头自动推演 21 点骨骼四类手势">🤖 骨骼推演</button>
-      <button class="chamfer-btn brass" id="brainCfgBtn" title="配置 DeepSeek / Gemini / OpenAI Function Calling 大脑">🧠 神经大脑</button>
-      <button class="chamfer-btn brass" id="hwSerialBtn" title="青岛黑客松 WebSerial 硬件印记串口联调舱">🔌 硬件串口</button>
-      <button class="chamfer-btn" id="linyiGateBtn" title="开启三维星门跃迁至临沂 3D 城市空间图鉴">🌀 临沂星门</button>
-      <button class="chamfer-btn active" id="sfxToggleBtn" title="重工业拟音声效与语音开关">🔊 声效</button>
-    </div>
-  </header>
+<!-- 按需展开的右上/上半区全息抽屉 (点击空白三维区域或按 Esc 即可收起) -->
+<aside class="holo-drawer" id="holoDrawer">
+  <div id="drawerContent"></div>
+</aside>
 
-  <!-- 左下角 21 点骨骼手势实时视窗 (按需弹射) -->
-  <aside class="hand-visor" id="handVisor">
-    <div class="hv-head"><span>MEDIAPIPE 21-DOF HAND</span><span id="handModeBadge">LIVE</span></div>
-    <div class="cam-box">
-      <video id="camVideo" autoplay playsinline muted></video>
-      <canvas id="handHudCanvas" width="224" height="124"></canvas>
-    </div>
-    <div class="hv-foot"><span>🖐️环绕 · 🤏剥离装甲 · ✊合拢 · ✌️550W觉醒</span><span id="handStateVal">READY</span></div>
-  </aside>
+<!-- 底部紧凑全息主控台 -->
+<section class="holo-dock" id="holoDock">
+  <div class="speech-row">
+    <span class="pulse-dot" id="pulseDot"></span>
+    <div class="speech-text" id="jarvisSpeech">下午好，先生。贾维斯全息意识矩阵已上线——打开真机手势即可用张掌、捏合、握拳、食指激光或挥手直接操控我的神经元球体。</div>
+  </div>
 
-  <!-- 右侧激光切角战术翼面 (默认隐藏，触发装填/零件检视/大脑硬件配置时高速弹射) -->
-  <aside class="tactical-wing" id="tacticalWing">
-    <div class="wing-body" id="wingBody"></div>
-  </aside>
+  <div class="mod-tabs" id="modTabs">
+    <button class="mod-btn" data-mod="cortex">🧬 神经解构</button>
+    <button class="mod-btn" data-mod="sandbox">⚡ 全息沙盘</button>
+    <button class="mod-btn" data-mod="projects">🪐 主人印记</button>
+    <button class="mod-btn" data-mod="system">🔌 硬件与大脑</button>
+  </div>
 
-  <!-- 底部中央重工斜切主控坞 -->
-  <section class="mech-deck" id="mechDeck">
-    <div class="voice-strip">
-      <div class="wave-bars" id="waveBars"></div>
-      <div class="jarvis-speech" id="jarvisSpeech">贾维斯实体机神已就绪：移动光标感受伺服主眼凝视，直接悬停点选黑钛装甲，或拨动棘轮装填记忆能量舱。</div>
-      <span class="persona-tag" id="personaTag">JARVIS // CYAN</span>
-    </div>
-
-    <div class="posture-grid" id="postureGrid">
-      <button class="posture-blade active" data-posture="sentinel">
-        <span class="pb-key">[01] SENTINEL</span>
-        <span class="pb-name">🛡️ 巡航凝视态</span>
-      </button>
-      <button class="posture-blade" data-posture="anatomy">
-        <span class="pb-key">[02] ANATOMY</span>
-        <span class="pb-name">🔧 装甲解构态</span>
-      </button>
-      <button class="posture-blade" data-posture="dock">
-        <span class="pb-key">[03] POD DOCK</span>
-        <span class="pb-name">⚡ 棘轮装填态</span>
-      </button>
-      <button class="posture-blade" data-posture="overdrive">
-        <span class="pb-key">[04] 550W MOSS</span>
-        <span class="pb-name">🔴 奇点超频态</span>
-      </button>
-    </div>
-
-    <!-- 解构态专属：液压剥离推杆 -->
-    <div class="tactile-bay" id="anatomyBay">
-      <span class="tb-label">HYDRAULIC PEEL · 五层机械剥离</span>
-      <input type="range" min="0" max="100" value="82" class="mech-slider" id="peelSlider">
-      <span class="tb-label" id="peelValText" style="min-width:38px;text-align:right">82%</span>
-      <button class="chamfer-btn" id="snapCloseBtn">🧲 重锤合拢</button>
-    </div>
-
-    <!-- 装填态专属：棘轮拨盘 + 撞针推入炉芯点火 -->
-    <div class="tactile-bay" id="dockBay">
-      <button class="chamfer-btn" id="ratchetPrevBtn">◀ 棘轮左拨</button>
-      <div class="pod-readout" id="frontPodReadout"><small>POD-01</small>樱花海岸 3D 长板</div>
-      <button class="chamfer-btn" id="ratchetNextBtn">棘轮右拨 ▶</button>
-      <button class="chamfer-btn brass" id="slamIgnitionBtn">⚡ 撞针装填点火</button>
-    </div>
-
-    <div class="cmd-bar">
-      <button class="chamfer-btn" id="voiceInputBtn" title="语音下达机械指令">🎙️ 语音</button>
-      <input class="cmd-inp" id="cmdInput" placeholder="直接对贾维斯下令（如：剥开外层装甲 / 装填樱花长板 / 切换 MOSS 警戒形态 / 开启临沂星门）" autocomplete="off">
-      <button class="chamfer-btn active" id="cmdSendBtn">⚡ 执行</button>
-    </div>
-  </section>
-</div>
+  <div class="input-bar">
+    <button class="holo-btn" id="micCmdBtn" title="语音输入">🎙️</button>
+    <input class="cmd-input" id="cmdInput" placeholder="对贾维斯下令（如：展开神经元 / 投射反应堆蓝图 / 切换冰青光谱）" autocomplete="off">
+    <button class="holo-btn active" id="sendCmdBtn">发送</button>
+  </div>
+</section>
 
 <div class="toast" id="toast"></div>
-<div class="noweb-banner" id="nowebBanner">
-  <div>
-    <h2 style="margin-bottom:10px;color:#00e5ff">需要 WebGL 硬件加速支持</h2>
-    <p style="color:#8aa9b8;font-size:14px">当前浏览器环境未能创建 Three.js 渲染上下文，请使用现代桌面或移动浏览器访问。</p>
-  </div>
-</div>
 
 <script src="./assets/lib/three.min.js"></script>
-<script src="./assets/lib/pp/CopyShader.js"></script>
-<script src="./assets/lib/pp/LuminosityHighPassShader.js"></script>
-<script src="./assets/lib/pp/EffectComposer.js"></script>
-<script src="./assets/lib/pp/ShaderPass.js"></script>
-<script src="./assets/lib/pp/RenderPass.js"></script>
-<script src="./assets/lib/pp/UnrealBloomPass.js"></script>
-<script src="./assets/lib/GLTFLoader.js"></script>
-<script src="./assets/lib/gsap.min.js"></script>
-<script>if(location.protocol==='file:'){document.write('<scr'+'ipt src="./assets/models/iss-glb.js"><\/scr'+'ipt><scr'+'ipt src="./assets/models/earth-tex.js"><\/scr'+'ipt><scr'+'ipt src="./assets/models/cloud-tex.js"><\/scr'+'ipt>');}</script>
-<script src="./assets/jarvis/jarvis-profile.js?v=5.1"></script>
-<script src="./assets/jarvis/jarvis-titan-core.js?v=5.1"></script>
-<script src="./assets/jarvis/jarvis-hand-tracker.js?v=5.1"></script>
-<script src="./assets/jarvis/jarvis-brain.js?v=5.1"></script>
+<script src="./assets/jarvis/jarvis-profile.js?v=6.0"></script>
+<script src="./assets/jarvis/jarvis-neural-core.js?v=6.0"></script>
+<script src="./assets/jarvis/jarvis-hand-tracker.js?v=6.0"></script>
+<script src="./assets/jarvis/jarvis-brain.js?v=6.0"></script>
 <script>
 (function () {
   'use strict';
 
   var PROFILE = window.JARVIS_PROFILE || { owner: 'Finn', projects: [] };
-  if (!window.THREE || !window.JarvisTitanCore) {
-    document.getElementById('nowebBanner').classList.add('show');
-    return;
-  }
+  if (!window.THREE || !window.JarvisNeuralCore) return;
 
-  var canvas = document.getElementById('titanCanvas');
-  var renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
-  } catch (e) {
-    document.getElementById('nowebBanner').classList.add('show');
-    return;
-  }
-
-  var DPR = Math.min(window.devicePixelRatio || 1, 2);
-  renderer.setPixelRatio(DPR);
+  var canvas = document.getElementById('neuralCanvas');
+  var renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    antialias: true,
+    powerPreference: 'high-performance'
+  });
+  // 限制最高 1.75 倍像素比 + 原生单通道直出，彻底根治高分屏与开摄像头时的掉帧卡顿！
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setClearColor(0x030509, 1);
-  if (THREE.ACESFilmicToneMapping !== undefined) {
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.18;
-  }
+  renderer.setClearColor(0x04070e, 1);
 
   var scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x030509, 0.0085);
+  scene.fog = new THREE.FogExp2(0x04070e, 0.014);
 
-  var BASE_FOV = 45;
-  var camera = new THREE.PerspectiveCamera(BASE_FOV, window.innerWidth / window.innerHeight, 0.1, 420);
+  var camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 260);
 
-  // 高阈值电影级受控辉光（仅高亮炉芯与激光线泛光，重金属暗部保持刀锋般锐利！）
-  var composer = null, bloomPass = null;
-  (function initPostProcessing() {
-    try {
-      if (THREE.EffectComposer && THREE.RenderPass && THREE.UnrealBloomPass && THREE.ShaderPass && THREE.CopyShader) {
-        composer = new THREE.EffectComposer(renderer);
-        composer.setPixelRatio(DPR);
-        composer.setSize(window.innerWidth, window.innerHeight);
-        composer.addPass(new THREE.RenderPass(scene, camera));
-        bloomPass = new THREE.UnrealBloomPass(
-          new THREE.Vector2(window.innerWidth, window.innerHeight),
-          0.38,
-          0.34,
-          0.86
-        );
-        composer.addPass(bloomPass);
-      }
-    } catch (e) {
-      composer = null;
-    }
-  })();
-
-  // ===== 链接与字符乱码解码动效 (Scramble Text Decode) =====
-  function getLinyiUrl() {
-    if (location.protocol === 'file:') return 'http://127.0.0.1:8103';
-    if (location.port === '8104') return location.protocol + '//' + location.hostname + ':8103';
-    return './';
-  }
   (function syncBackLink() {
     var bl = document.getElementById('backHomeLink');
     if (bl && location.protocol !== 'file:' && location.port !== '8104') {
@@ -544,1067 +325,615 @@ body.clean-visor .hand-visor{opacity:0;pointer-events:none}
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  var GLYPHS = '0179X#/_<>[]ΔΩΣ';
-  function scrambleText(el, finalStr, durationMs) {
-    if (!el) return;
-    var target = String(finalStr || '');
-    var dur = durationMs || 360;
-    var t0 = performance.now();
-    if (el._scrRaf) cancelAnimationFrame(el._scrRaf);
-    function step(now) {
-      var p = Math.min(1, (now - t0) / dur);
-      var reveal = Math.floor(p * target.length);
-      var out = target.slice(0, reveal);
-      for (var i = reveal; i < Math.min(target.length, reveal + 10); i++) {
-        var ch = target[i];
-        out += (ch === ' ') ? ' ' : GLYPHS[(i * 7 + Math.floor(now * 0.08)) % GLYPHS.length];
-      }
-      el.textContent = out;
-      if (p < 1) el._scrRaf = requestAnimationFrame(step);
-      else el.textContent = target;
-    }
-    el._scrRaf = requestAnimationFrame(step);
-  }
-
   var toastEl = document.getElementById('toast'), toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2400);
   }
 
-  // ===== 初始化 24 根声波律动柱 =====
-  var waveBarEls = [];
-  (function initWaveBars() {
-    var wrap = document.getElementById('waveBars');
-    for (var i = 0; i < 20; i++) {
-      var bar = document.createElement('i');
-      wrap.appendChild(bar);
-      waveBarEls.push(bar);
-    }
-  })();
-
-  // =========================================================================
-  // 重工业级 Web Audio 物理拟音合成器 (棘轮咔哒 / 液压解锁 / 撞针重击 / MOSS 警报)
-  // =========================================================================
-  var audioEnabled = true;
-  var speakUntil = 0;
+  // ===== 轻快高质感全息声效与语音 =====
+  var soundEnabled = true;
+  var speakEndMs = 0;
 
   var SFX = (function () {
-    var ctx = null, master = null, noiseBuf = null;
+    var ctx = null;
     function getCtx() {
-      if (!audioEnabled) return null;
-      if (ctx === null) {
+      if (!soundEnabled) return null;
+      if (!ctx) {
         if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return null;
-        try {
-          ctx = new (window.AudioContext || window.webkitAudioContext)();
-          var comp = ctx.createDynamicsCompressor();
-          master = ctx.createGain();
-          master.gain.value = 0.55;
-          master.connect(comp);
-          comp.connect(ctx.destination);
-
-          noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.35, ctx.sampleRate);
-          var d = noiseBuf.getChannelData(0);
-          for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-        } catch (e) { ctx = false; }
+        try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
       }
-      if (ctx && ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
-      return ctx || null;
+      if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+      return ctx;
     }
-
-    function oscShot(freqStart, freqEnd, dur, gainVal, type, delay) {
+    function chime(f1, f2, dur, gainVal) {
       var a = getCtx(); if (!a) return;
-      var t0 = a.currentTime + (delay || 0);
+      var t0 = a.currentTime;
       var o = a.createOscillator(), g = a.createGain();
-      o.type = type || 'sine';
-      o.frequency.setValueAtTime(freqStart, t0);
-      if (freqEnd && freqEnd !== freqStart) {
-        o.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t0 + dur);
-      }
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f1, t0);
+      o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
       g.gain.setValueAtTime(0.0001, t0);
-      g.gain.linearRampToValueAtTime(gainVal, t0 + 0.006);
+      g.gain.linearRampToValueAtTime(gainVal || 0.08, t0 + 0.012);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      o.connect(g); g.connect(master);
+      o.connect(g); g.connect(a.destination);
       o.start(t0); o.stop(t0 + dur + 0.02);
     }
-
-    function noiseBurst(filterFreq, qVal, dur, gainVal, delay) {
-      var a = getCtx(); if (!a || !noiseBuf) return;
-      var t0 = a.currentTime + (delay || 0);
-      var src = a.createBufferSource();
-      src.buffer = noiseBuf;
-      var bp = a.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.setValueAtTime(filterFreq, t0);
-      bp.Q.value = qVal || 3.0;
-      var g = a.createGain();
-      g.gain.setValueAtTime(gainVal, t0);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      src.connect(bp); bp.connect(g); g.connect(master);
-      src.start(t0); src.stop(t0 + dur + 0.02);
-    }
-
     return {
-      // 悬停单瓣装甲微电磁吸附声
-      servoTick: function () {
-        oscShot(1650, 620, 0.024, 0.045, 'triangle', 0);
-      },
-      // 棘轮拨盘清脆机械卡齿声
-      ratchet: function () {
-        oscShot(2100, 380, 0.035, 0.11, 'sawtooth', 0);
-        noiseBurst(2600, 6.0, 0.028, 0.09, 0);
-        oscShot(145, 62, 0.055, 0.09, 'sine', 0.008);
-      },
-      // 外骨骼装甲液压解锁弹开声
-      unlatch: function () {
-        oscShot(520, 120, 0.09, 0.12, 'square', 0);
-        noiseBurst(1400, 1.8, 0.16, 0.11, 0.02); // 气压喷射嘶声
-        oscShot(98, 42, 0.18, 0.16, 'sine', 0.03);
-      },
-      // 撞针式推入炉芯重击点火！
-      slamDock: function () {
-        oscShot(155, 32, 0.34, 0.28, 'sine', 0);       // 重低音液压重锤
-        oscShot(920, 190, 0.075, 0.14, 'sawtooth', 0); // 金属锁销咬合
-        noiseBurst(950, 2.2, 0.14, 0.15, 0.01);
-        oscShot(220, 660, 0.42, 0.09, 'triangle', 0.09); // 炉芯充能上扬
-      },
-      // 550W MOSS 奇点赤红警戒低频号角
-      mossAlert: function () {
-        oscShot(110, 55, 0.65, 0.24, 'sawtooth', 0);
-        oscShot(112, 56, 0.65, 0.20, 'triangle', 0.02);
-        noiseBurst(2200, 5.0, 0.06, 0.12, 0);
-      },
-      warp: function () {
-        oscShot(140, 880, 0.62, 0.16, 'sawtooth', 0);
-        oscShot(280, 1320, 0.65, 0.12, 'sine', 0.06);
-      }
+      tap: function () { chime(680, 980, 0.11, 0.06); },
+      expand: function () { chime(320, 740, 0.22, 0.08); },
+      condense: function () { chime(540, 160, 0.24, 0.11); },
+      swipe: function () { chime(420, 880, 0.16, 0.07); }
     };
   })();
 
-  function speakLine(text, quietSpeech) {
-    var speechEl = document.getElementById('jarvisSpeech');
-    scrambleText(speechEl, text, 340);
-    speakUntil = performance.now() + Math.min(4800, Math.max(1500, String(text || '').length * 110));
-    if (quietSpeech || !audioEnabled || typeof window.speechSynthesis === 'undefined') return;
+  function jarvisSay(text, silentVoice) {
+    var el = document.getElementById('jarvisSpeech');
+    var dot = document.getElementById('pulseDot');
+    if (el) el.textContent = text;
+    speakEndMs = performance.now() + Math.min(4200, Math.max(1400, String(text || '').length * 105));
+    dot.classList.add('speaking');
+    if (silentVoice || !soundEnabled || typeof window.speechSynthesis === 'undefined') return;
     try {
       window.speechSynthesis.cancel();
-      var utt = new SpeechSynthesisUtterance(text);
-      utt.lang = 'zh-CN';
-      utt.rate = titan.state.overdrive ? 0.98 : 1.08;
-      utt.pitch = titan.state.overdrive ? 0.76 : 0.92;
-      window.speechSynthesis.speak(utt);
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 1.08;
+      u.pitch = 0.95;
+      window.speechSynthesis.speak(u);
     } catch (e) {}
   }
 
-  // =========================================================================
-  // 高对比度硬光照明 & 深空低轨纯净背景 (彻底清除杂乱词云！)
-  // =========================================================================
-  (function setupStudioLights() {
-    var keyLight = new THREE.DirectionalLight(0xeef8ff, 3.4);
-    keyLight.position.set(-10, 14, 16);
-    scene.add(keyLight);
+  // ===== 光照与纯净深空实验室网格底座 =====
+  scene.add(new THREE.AmbientLight(0x304565, 0.9));
+  var topLight = new THREE.DirectionalLight(0xfff0d4, 2.2);
+  topLight.position.set(6, 12, 10);
+  scene.add(topLight);
 
-    var cyanRim = new THREE.DirectionalLight(0x00d8ff, 2.6);
-    cyanRim.position.set(14, 6, -12);
-    scene.add(cyanRim);
-
-    var warmRim = new THREE.DirectionalLight(0xff9d42, 1.95);
-    warmRim.position.set(-14, -8, -8);
-    scene.add(warmRim);
-
-    scene.add(new THREE.HemisphereLight(0x283c5a, 0x060910, 0.65));
+  // 托尼实验室风格极简全息极坐标底环（衬托悬浮感）
+  (function buildLabHoloFloor() {
+    var floorG = new THREE.Group();
+    floorG.position.y = -6.2;
+    scene.add(floorG);
+    [4.5, 8.5, 13.0].forEach(function (r, idx) {
+      var ring = new THREE.Mesh(
+        new THREE.RingGeometry(r - 0.03, r + 0.03, 96),
+        new THREE.MeshBasicMaterial({
+          color: idx === 1 ? 0x38e2ff : 0xffbe55,
+          transparent: true,
+          opacity: idx === 0 ? 0.28 : 0.13,
+          side: THREE.DoubleSide,
+          blending: THREE.AdditiveBlending
+        })
+      );
+      ring.rotation.x = -Math.PI / 2;
+      floorG.add(ring);
+    });
   })();
 
-  var bgEarth = null, bgClouds = null, issOrbitGroup = new THREE.Group();
-  (function buildCleanOrbitalBackdrop() {
-    // 克制锐利的远景星尘（无过曝大光斑）
-    var STAR_N = 1800;
-    var sGeo = new THREE.BufferGeometry();
-    var sPos = new Float32Array(STAR_N * 3);
-    for (var i = 0; i < STAR_N; i++) {
-      var r = 68 + Math.random() * 130;
-      var u = Math.random() * 2 - 1;
-      var th = Math.random() * Math.PI * 2;
-      var sq = Math.sqrt(Math.max(0, 1 - u * u));
-      sPos[i * 3] = r * sq * Math.cos(th);
-      sPos[i * 3 + 1] = r * u * 0.8;
-      sPos[i * 3 + 2] = r * sq * Math.sin(th);
-    }
-    sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
-    scene.add(new THREE.Points(sGeo, new THREE.PointsMaterial({
-      color: 0x9cc8e6, size: 0.28, transparent: true, opacity: 0.62, depthWrite: false, fog: false
-    })));
+  // ===== 四大贾维斯原生能力节点定义 =====
+  var NATIVE_MODULES = [
+    { key: 'cortex',   title: '🧬 神经解构', en: 'NEURAL CORTEX',   color: '#ffbe55' },
+    { key: 'sandbox',  title: '⚡ 全息沙盘', en: 'HOLO SANDBOX',    color: '#38e2ff' },
+    { key: 'projects', title: '🪐 主人印记', en: 'CREATOR MATRIX',  color: '#ff9442' },
+    { key: 'system',   title: '🔌 硬件与大脑', en: 'SERIAL & BRAIN', color: '#6ef3c5' }
+  ];
 
-    // 底部深暗压低亮度的地球晨昏弧线（绝不抢夺中央实体机神对比度）
-    var earthHolder = new THREE.Group();
-    earthHolder.position.set(-10, -64, -56);
-    earthHolder.scale.setScalar(2.45);
-    earthHolder.rotation.z = 0.28;
-    scene.add(earthHolder);
-
-    var eMat = new THREE.MeshStandardMaterial({
-      color: 0x3b5878, roughness: 0.92, metalness: 0.05, emissive: 0x040b16, emissiveIntensity: 0.2, fog: false
-    });
-    bgEarth = new THREE.Mesh(new THREE.SphereGeometry(22, 64, 48), eMat);
-    earthHolder.add(bgEarth);
-
-    function applyEarthTex(dataUri) {
-      new THREE.TextureLoader().load(dataUri, function (t) {
-        if (t.colorSpace !== undefined) t.colorSpace = THREE.SRGBColorSpace;
-        eMat.map = t; eMat.color.setHex(0x6c88a6); eMat.needsUpdate = true;
-      });
-    }
-    if (window.EARTH_TEX) {
-      applyEarthTex(window.EARTH_TEX);
-    } else {
-      var es = document.createElement('script');
-      es.src = './assets/models/earth-tex.js';
-      es.onload = function () { if (window.EARTH_TEX) applyEarthTex(window.EARTH_TEX); };
-      document.head.appendChild(es);
-    }
-
-    var atmMat = new THREE.ShaderMaterial({
-      uniforms: { c: { value: new THREE.Color(0x1f78c8) } },
-      vertexShader: 'varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-      fragmentShader: 'varying vec3 vN;uniform vec3 c;void main(){float i=pow(1.0-abs(vN.z),3.6);gl_FragColor=vec4(c,i*0.52);}',
-      blending: THREE.AdditiveBlending, transparent: true, side: THREE.BackSide, depthWrite: false
-    });
-    earthHolder.add(new THREE.Mesh(new THREE.SphereGeometry(23.3, 56, 36), atmMat));
-
-    // 远景左上空低调国际空间站剪影
-    issOrbitGroup.position.set(-23, 12.5, -36);
-    issOrbitGroup.rotation.set(-0.2, 0.55, -0.1);
-    scene.add(issOrbitGroup);
-    if (THREE.GLTFLoader) {
-      var gl = new THREE.GLTFLoader();
-      gl.load(window.ISS_GLB || './assets/models/iss.glb', function (gltf) {
-        var iss = gltf.scene;
-        var box = new THREE.Box3().setFromObject(iss);
-        var ctr = box.getCenter(new THREE.Vector3());
-        var sz = box.getSize(new THREE.Vector3());
-        iss.position.sub(ctr);
-        iss.scale.setScalar(22 / (Math.max(sz.x, sz.y, sz.z) || 1));
-        issOrbitGroup.add(iss);
-      });
-    }
-  })();
-
-  // =========================================================================
-  // 核心主角：实例化《贾维斯 × MOSS 实体机神 TITAN CORE》+ 3D 冲击波环
-  // =========================================================================
-  var titan = window.JarvisTitanCore.create({
+  var neural = window.JarvisNeuralCore.create({
     scene: scene,
-    renderer: renderer,
-    projects: PROFILE.projects
+    modules: NATIVE_MODULES
   });
 
-  // 物理重击时的三维径向冲击波环
-  var shockRingMat = new THREE.MeshBasicMaterial({
-    color: 0x00e5ff, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false
-  });
-  var shockRingMesh = new THREE.Mesh(new THREE.RingGeometry(1.8, 2.05, 72), shockRingMat);
-  shockRingMesh.position.set(0, 0.35, 0.6);
-  scene.add(shockRingMesh);
-  var shockWaveProg = 1.5;
-
-  // =========================================================================
-  // 电影级镜头动力学 (球面阻尼环绕 + FOV 推镜蓄力回弹 + 战术震屏)
-  // =========================================================================
-  var camSpherical = { radius: 19.2, theta: 0.0, phi: 1.48 };
-  var desiredSpherical = { radius: 19.2, theta: 0.0, phi: 1.48 };
-  var camTarget = new THREE.Vector3(0, 0.15, 0);
-  var desiredTarget = new THREE.Vector3(0, 0.15, 0);
-
-  var fovOffset = 0;
-  var fovVelocity = 0;
-  var shakeIntensity = 0;
-
-  function triggerImpact(power, colorHex) {
-    power = power || 1.0;
-    fovVelocity = -18.5 * power; // 瞬时推镜蓄力，随后弹簧回弹！
-    shakeIntensity = Math.min(1.6, 0.65 * power);
-    shockWaveProg = 0;
-    shockRingMat.color.setHex(colorHex || (titan.state.overdrive ? 0xff243c : 0x00e5ff));
-
-    var fl = document.getElementById('impactFlash');
-    fl.classList.add('on');
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { fl.classList.remove('on'); });
-    });
+  // ===== 阻尼轨道相机（窄屏自动拉远适配，保证球体完整居中优雅呈现！） =====
+  function getIdealRadius() {
+    return window.innerWidth < 760 ? 21.5 : 16.8;
   }
+  var camSph = { r: getIdealRadius(), theta: 0.15, phi: 1.44 };
+  var wantSph = { r: getIdealRadius(), theta: 0.15, phi: 1.44 };
 
-  function glideCamera(r, th, ph, tx, ty, tz) {
-    if (r !== undefined) desiredSpherical.radius = r;
-    if (th !== undefined) desiredSpherical.theta = th;
-    if (ph !== undefined) desiredSpherical.phi = ph;
-    if (tx !== undefined) desiredTarget.set(tx, ty || 0.15, tz || 0);
-  }
+  // ===== 全息功能抽屉（严格分区零重叠） =====
+  var drawerEl = document.getElementById('holoDrawer');
+  var drawerBody = document.getElementById('drawerContent');
+  var currentModule = null;
+  var activeBlueprint = 'none';
+  var serialLogs = ['[READY] WebSerial 115200bps 硬件通道待命'];
+  var liveFps = 60;
 
-  // =========================================================================
-  // 战术翼面渲染器 (按需激光弹射：装填的能量舱 / 机械零件检视 / 大脑配置 / 硬件串口)
-  // =========================================================================
-  var wingEl = document.getElementById('tacticalWing');
-  var wingBodyEl = document.getElementById('wingBody');
-  var activeWingMode = null; // 'pod' | 'part' | 'brain' | 'serial' | null
-  var serialLogs = ['[SYS] TITAN CORE UART BUS READY (115200 8N1)'];
-
-  function closeWing() {
-    activeWingMode = null;
-    wingEl.classList.remove('open');
-  }
-
-  function openPodWing(proj) {
-    if (!proj) return;
-    activeWingMode = 'pod';
-    var liveHref = proj.liveUrl === './' ? getLinyiUrl() : proj.liveUrl;
-    var html = '<div class="wing-laser"></div>' +
-      '<div class="w-top"><span>' + esc(proj.code || 'MEMORY POD') + ' // CORE ENGAGED</span><button class="w-close" id="wingCloseBtn">✕ 收起</button></div>' +
-      '<div class="w-title" id="wingScrambleTitle">' + esc(proj.name) + '</div>' +
-      '<div class="w-sub">' + esc(proj.en) + ' · ' + esc(proj.metrics || '') + '</div>' +
-      '<div class="w-badge">🏆 ' + esc(proj.badge) + '</div>' +
-      '<div class="w-desc">' + esc(proj.summary) + '</div>' +
-      '<div class="layer-stack">';
-
-    (proj.layers || []).forEach(function (ly) {
-      html += '<div class="layer-item"><div style="display:flex;align-items:center;gap:8px"><i style="background:' + esc(proj.color) + '"></i><span>' + esc(ly) + '</span></div></div>';
-    });
-    html += '</div>';
-
-    if (proj.isPortalPod) {
-      html += '<div class="wing-actions">' +
-        '<button class="chamfer-btn active" id="launchPortalNowBtn" style="border-color:#ff9442">🌀 冲入正前星门 · 跃迁临沂实景</button>' +
-      '</div>';
-    } else {
-      html += '<div class="wing-actions">' +
-        '<a class="chamfer-btn brass" href="' + esc(liveHref) + '" target="_blank" rel="noopener">▶ 启动在线终端</a>' +
-        '<a class="chamfer-btn" href="' + esc(proj.repoUrl) + '" target="_blank" rel="noopener">★ GitHub 源码</a>' +
-      '</div>';
-    }
-
-    wingBodyEl.innerHTML = html;
-    wingEl.classList.add('open');
-    scrambleText(document.getElementById('wingScrambleTitle'), proj.name, 380);
-    document.getElementById('wingCloseBtn').addEventListener('click', closeWing);
-    var pBtn = document.getElementById('launchPortalNowBtn');
-    if (pBtn) pBtn.addEventListener('click', triggerLinyiPortalJump);
-  }
-
-  function openPartWing(part) {
-    if (!part) return;
-    activeWingMode = 'part';
-    var curPct = Math.round(titan.state.explodeTarget * 100);
-    wingBodyEl.innerHTML = '<div class="wing-laser"></div>' +
-      '<div class="w-top"><span>MECHANICAL SUB-ASSEMBLY</span><button class="w-close" id="wingCloseBtn">✕ 收起</button></div>' +
-      '<div class="w-title" id="wingPartTitle">' + esc(part.label) + '</div>' +
-      '<div class="w-sub">PBR TITANIUM-TUNGSTEN // SERVO LINKED</div>' +
-      '<div class="w-desc">' + esc(part.detail) + '</div>' +
-      '<div class="cfg-field" style="margin-top:12px">' +
-        '<label>AXIAL HYDRAULIC SEPARATION · 轴向剥离行程 (<span id="wingPeelPct">' + curPct + '%</span>)</label>' +
-        '<input type="range" min="0" max="100" value="' + curPct + '" class="mech-slider" id="wingPeelRange">' +
-      '</div>' +
-      '<div class="wing-actions">' +
-        '<button class="chamfer-btn brass" id="wingFullPeelBtn">🔧 全行程剥开 (92%)</button>' +
-        '<button class="chamfer-btn" id="wingLockShutBtn">🧲 磁吸锁死 (0%)</button>' +
-      '</div>';
-    wingEl.classList.add('open');
-    scrambleText(document.getElementById('wingPartTitle'), part.label, 320);
-    document.getElementById('wingCloseBtn').addEventListener('click', closeWing);
-    document.getElementById('wingPeelRange').addEventListener('input', function (e) {
-      var v = parseInt(e.target.value, 10);
-      document.getElementById('wingPeelPct').textContent = v + '%';
-      applyPeelPercent(v);
-    });
-    document.getElementById('wingFullPeelBtn').addEventListener('click', function () {
-      SFX.unlatch(); triggerImpact(0.8); applyPeelPercent(92);
-      document.getElementById('wingPeelRange').value = 92;
-      document.getElementById('wingPeelPct').textContent = '92%';
-    });
-    document.getElementById('wingLockShutBtn').addEventListener('click', function () {
-      SFX.slamDock(); triggerImpact(1.0); switchPosture('sentinel');
-    });
-  }
-
-  // ===== 大模型神经大脑 & WebSerial 硬件桥初始化 =====
-  var brain = window.JarvisBrain.create({ profile: PROFILE });
+  var brain = window.JarvisBrain.create();
   var hwBridge = window.JarvisHardwareBridge.create({
     onLog: function (line) {
       serialLogs.push(line);
-      if (serialLogs.length > 40) serialLogs.shift();
-      var box = document.getElementById('serialLogBox');
-      if (box) {
-        box.textContent = serialLogs.join('\n');
-        box.scrollTop = box.scrollHeight;
-      }
+      if (serialLogs.length > 30) serialLogs.shift();
+      var sb = document.getElementById('serialLogArea');
+      if (sb) { sb.textContent = serialLogs.join('\n'); sb.scrollTop = sb.scrollHeight; }
     },
-    onStateChange: function (isConn) {
-      var btn = document.getElementById('hwSerialBtn');
-      btn.classList.toggle('active', isConn);
-      btn.textContent = isConn ? '🔌 硬件已连' : '🔌 硬件串口';
+    onStateChange: function () {
+      if (currentModule === 'system') renderModuleDrawer('system');
     },
-    onAction: function (actionObj, reasonText) {
-      executeToolAction(actionObj);
-      if (reasonText) speakLine(reasonText, false);
+    onAction: function (act, msg) {
+      runToolAction(act);
+      if (msg) jarvisSay(msg, false);
     }
   });
 
-  function openBrainConfigWing() {
-    activeWingMode = 'brain';
-    var cfg = brain.getConfig();
-    wingBodyEl.innerHTML = '<div class="wing-laser"></div>' +
-      '<div class="w-top"><span>LLM FUNCTION CALLING</span><button class="w-close" id="wingCloseBtn">✕ 收起</button></div>' +
-      '<div class="w-title">🧠 神经控场真大脑配置</div>' +
-      '<div class="w-sub">' + (cfg.hasKey ? '● LIVE LLM TOOL-CALLING ACTIVE' : '○ 当前使用内置免 Key 智能引擎 (可随时接入真大模型)') + '</div>' +
-      '<div class="w-desc">填入任意兼容 API Key（仅保存在你本地浏览器 <code>localStorage</code>），即可用自由自然语言通过 Function Calling 操控贾维斯的机械变形与能量舱装填。</div>' +
-      '<div class="cfg-field">' +
-        '<label>PROVIDER PRESET · 模型预设</label>' +
-        '<select class="cfg-inp" id="llmProviderSel">' +
-          '<option value="deepseek"' + (cfg.provider === 'deepseek' ? ' selected' : '') + '>DeepSeek V3 (推荐)</option>' +
-          '<option value="siliconflow"' + (cfg.provider === 'siliconflow' ? ' selected' : '') + '>硅基流动 Qwen2.5-72B</option>' +
-          '<option value="gemini"' + (cfg.provider === 'gemini' ? ' selected' : '') + '>Google Gemini 2.5 Flash</option>' +
-          '<option value="custom"' + (cfg.provider === 'custom' ? ' selected' : '') + '>自定义 OpenAI 兼容接口</option>' +
-        '</select>' +
-      '</div>' +
-      '<div class="cfg-field"><label>API ENDPOINT</label><input class="cfg-inp" id="llmEndpointInp" value="' + esc(cfg.endpoint) + '"></div>' +
-      '<div class="cfg-field"><label>MODEL ID</label><input class="cfg-inp" id="llmModelInp" value="' + esc(cfg.model) + '"></div>' +
-      '<div class="cfg-field"><label>API KEY (本地私密存储)</label><input class="cfg-inp" type="password" id="llmKeyInp" placeholder="sk-..." value="' + esc(cfg.apiKey) + '"></div>' +
-      '<div class="wing-actions">' +
-        '<button class="chamfer-btn active" id="saveBrainCfgBtn">💾 保存并激活真大脑</button>' +
-        '<button class="chamfer-btn" id="clearBrainKeyBtn">清空 Key</button>' +
-      '</div>';
-    wingEl.classList.add('open');
-    document.getElementById('wingCloseBtn').addEventListener('click', closeWing);
-    document.getElementById('llmProviderSel').addEventListener('change', function (e) {
-      var p = brain.presets[e.target.value];
-      if (p) {
-        document.getElementById('llmEndpointInp').value = p.endpoint;
-        document.getElementById('llmModelInp').value = p.model;
-      }
-    });
-    document.getElementById('saveBrainCfgBtn').addEventListener('click', function () {
-      var saved = brain.saveConfig({
-        provider: document.getElementById('llmProviderSel').value,
-        endpoint: document.getElementById('llmEndpointInp').value,
-        model: document.getElementById('llmModelInp').value,
-        apiKey: document.getElementById('llmKeyInp').value
-      });
-      SFX.ratchet();
-      showToast(saved.hasKey ? '已激活大模型 Function Calling 神经链路！' : '已保存，当前使用内置免 Key 智能内核');
-      openBrainConfigWing();
-    });
-    document.getElementById('clearBrainKeyBtn').addEventListener('click', function () {
-      brain.saveConfig({ apiKey: '' });
-      showToast('已切回内置零延迟智能内核');
-      openBrainConfigWing();
+  function syncModTabs() {
+    document.querySelectorAll('#modTabs .mod-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-mod') === currentModule && drawerEl.classList.contains('open'));
     });
   }
 
-  function openHardwareSerialWing() {
-    activeWingMode = 'serial';
-    var isConn = hwBridge.isConnected();
-    wingBodyEl.innerHTML = '<div class="wing-laser"></div>' +
-      '<div class="w-top"><span>WEBSERIAL 115200 UART</span><button class="w-close" id="wingCloseBtn">✕ 收起</button></div>' +
-      '<div class="w-title">🔌 物理硬件印记联调舱</div>' +
-      '<div class="w-sub">HACKFLOWS QINGDAO // ESP32 · ARDUINO · NFC BADGE</div>' +
-      '<div class="w-desc">直连 USB 串口硬件，当物理世界刷动 NFC 身份牌或旋转电位器时，实时驱动浏览器里的贾维斯机械实体（协议帧：<code>NFC:SAKURA</code> / <code>KNOB:85</code> / <code>MOSS:1</code>）。</div>' +
-      '<div class="wing-actions">' +
-        '<button class="chamfer-btn brass" id="serialConnectBtn">' + (isConn ? '✕ 断开物理串口' : '🔌 连接 USB 硬件串口') + '</button>' +
-      '</div>' +
-      '<div class="cfg-field" style="margin-top:10px"><label>HARDWARE PULSE SIMULATOR · 免外设现场协议模拟</label></div>' +
-      '<div class="wing-actions" style="margin-top:4px">' +
-        '<button class="chamfer-btn" data-sim="NFC:SAKURA">💳 刷印记: 樱花</button>' +
-        '<button class="chamfer-btn" data-sim="KNOB:88">🎛️ 旋钮: 88%剥甲</button>' +
-        '<button class="chamfer-btn" data-sim="MOSS:1">🔴 硬件急停: 550W</button>' +
-      '</div>' +
-      '<pre class="serial-log" id="serialLogBox">' + esc(serialLogs.join('\n')) + '</pre>';
-    wingEl.classList.add('open');
-    document.getElementById('wingCloseBtn').addEventListener('click', closeWing);
-    document.getElementById('serialConnectBtn').addEventListener('click', function () {
-      if (hwBridge.isConnected()) {
-        hwBridge.disconnect();
-        openHardwareSerialWing();
-      } else {
-        hwBridge.connect().then(function () {
-          SFX.slamDock();
-          showToast('物理串口握手成功 (115200bps)！');
-          openHardwareSerialWing();
-        }).catch(function (err) {
-          showToast(err.message || '未选择串口设备，可使用下方模拟器测试协议');
+  function closeDrawer() {
+    currentModule = null;
+    drawerEl.classList.remove('open');
+    syncModTabs();
+  }
+
+  function renderModuleDrawer(modKey) {
+    currentModule = modKey;
+    drawerEl.classList.add('open');
+    syncModTabs();
+
+    if (modKey === 'cortex') {
+      var curEx = Math.round(neural.state.expandTarget * 100);
+      var curScale = Math.round(neural.state.scaleTarget * 100);
+      drawerBody.innerHTML = '' +
+        '<div class="hd-head"><span>NEURAL CORTEX // 意识解剖</span><button class="hd-close" id="closeDrawerBtn">✕ 收起</button></div>' +
+        '<div class="hd-title">🧬 三维神经元皮质解构</div>' +
+        '<div class="hd-desc">直接滑动或张开手掌（🖐️）/ 握拳（✊），控制 18 片弧面全息皮质与内部 320 根突触神经束的径向剥离度。</div>' +
+        '<div class="ctrl-block">' +
+          '<div class="ctrl-head"><span>皮质悬浮剥离度</span><span id="exValLbl">' + curEx + '%</span></div>' +
+          '<input type="range" min="0" max="100" value="' + curEx + '" class="holo-range" id="exRangeInp">' +
+        '</div>' +
+        '<div class="ctrl-block">' +
+          '<div class="ctrl-head"><span>球体全息缩放 (支持 👌 双指捏拉)</span><span id="scValLbl">' + curScale + '%</span></div>' +
+          '<input type="range" min="72" max="160" value="' + curScale + '" class="holo-range" id="scRangeInp">' +
+        '</div>' +
+        '<div class="pill-grid">' +
+          '<button class="pill-card" data-spec="0"><b>🟡 漫威暖金琥珀</b><small>经典贾维斯意识态</small></button>' +
+          '<button class="pill-card" data-spec="1"><b>🔵 史塔克冰青</b><small>超算几何推演态</small></button>' +
+          '<button class="pill-card" data-spec="2"><b>🔴 赤金高能觉醒</b><small>高速突触脉冲态</small></button>' +
+          '<button class="pill-card" id="quickCondenseBtn"><b>✊ 一键聚拢复位</b><small>收回全部皮质切片</small></button>' +
+        '</div>';
+
+      document.getElementById('exRangeInp').addEventListener('input', function (e) {
+        var v = parseInt(e.target.value, 10);
+        document.getElementById('exValLbl').textContent = v + '%';
+        neural.setExpand(v / 100);
+      });
+      document.getElementById('scRangeInp').addEventListener('input', function (e) {
+        var v = parseInt(e.target.value, 10);
+        document.getElementById('scValLbl').textContent = v + '%';
+        neural.setScale(v / 100);
+      });
+      drawerBody.querySelectorAll('[data-spec]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setSpectrumAndUI(parseInt(btn.getAttribute('data-spec'), 10));
         });
-      }
-    });
-    wingBodyEl.querySelectorAll('[data-sim]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        hwBridge.simulatePacket(btn.getAttribute('data-sim'));
       });
-    });
-  }
+      document.getElementById('quickCondenseBtn').addEventListener('click', function () {
+        SFX.condense();
+        neural.setExpand(0.12);
+        neural.setScale(1.0);
+        renderModuleDrawer('cortex');
+      });
+    } else if (modKey === 'sandbox') {
+      drawerBody.innerHTML = '' +
+        '<div class="hd-head"><span>HOLO SANDBOX // 虚空造物</span><button class="hd-close" id="closeDrawerBtn">✕ 收起</button></div>' +
+        '<div class="hd-title">⚡ 史塔克全息结构推演台</div>' +
+        '<div class="hd-desc">在贾维斯意识球体内部投射可三维旋转与双指缩放的工程拓扑网格：</div>' +
+        '<div class="pill-grid">' +
+          '<button class="pill-card' + (activeBlueprint === 'reactor' ? ' active' : '') + '" data-bp="reactor"><b>⚛️ 电弧聚变环</b><small>环形磁约束等离子拓扑</small></button>' +
+          '<button class="pill-card' + (activeBlueprint === 'swarm' ? ' active' : '') + '" data-bp="swarm"><b>🛸 蜂群协同网</b><small>十二面体分布式节点</small></button>' +
+          '<button class="pill-card' + (activeBlueprint === 'lattice' ? ' active' : '') + '" data-bp="lattice"><b>💎 量子晶格核</b><small>八面体高维折射拓扑</small></button>' +
+          '<button class="pill-card' + (activeBlueprint === 'none' ? ' active' : '') + '" data-bp="none"><b>✕ 清空全息图纸</b><small>回归纯粹神经元核心</small></button>' +
+        '</div>';
 
-  // =========================================================================
-  // 四大物理机神姿态控制与棘轮装填核心闭环
-  // =========================================================================
-  function syncPostureUI() {
-    var p = titan.state.posture;
-    var isMoss = titan.state.overdrive;
-    document.body.classList.toggle('moss-overdrive', isMoss);
-    document.getElementById('personaTag').textContent = isMoss ? '550W MOSS // OVERRIDE' : 'JARVIS // CYAN';
+      drawerBody.querySelectorAll('[data-bp]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var bp = btn.getAttribute('data-bp');
+          activeBlueprint = bp;
+          SFX.expand();
+          neural.showHoloBlueprint(bp === 'none' ? null : bp);
+          if (bp !== 'none') neural.setExpand(0.68);
+          renderModuleDrawer('sandbox');
+          jarvisSay(bp === 'none' ? '已收起内部全息图纸。' : '三维全息结构已投射至意识核心内部，可用手势旋转或双指缩放检视。', false);
+        });
+      });
+    } else if (modKey === 'projects') {
+      var listHtml = (PROFILE.projects || []).map(function (p) {
+        var href = p.liveUrl === './' ? './' : p.liveUrl;
+        return '<div class="proj-row">' +
+          '<div style="min-width:0"><b>' + esc(p.name) + '</b><span>' + esc(p.badge) + '</span></div>' +
+          '<div class="proj-links">' +
+            '<a href="' + esc(href) + '" target="_blank" rel="noopener">预览</a>' +
+            '<a href="' + esc(p.repoUrl) + '" target="_blank" rel="noopener">源码</a>' +
+          '</div>' +
+        '</div>';
+      }).join('');
 
-    document.querySelectorAll('#postureGrid .posture-blade').forEach(function (b) {
-      b.classList.toggle('active', b.getAttribute('data-posture') === p);
-    });
-    document.getElementById('anatomyBay').classList.toggle('on', p === 'anatomy');
-    document.getElementById('dockBay').classList.toggle('on', p === 'dock');
+      drawerBody.innerHTML = '' +
+        '<div class="hd-head"><span>CREATOR MATRIX // ' + esc(PROFILE.handle) + '</span><button class="hd-close" id="closeDrawerBtn">✕ 收起</button></div>' +
+        '<div class="hd-title">🪐 ' + esc(PROFILE.owner) + ' 数字印记</div>' +
+        '<div class="hd-desc">' + esc(PROFILE.tagline) + '（所有项目均在新标签页按需打开，绝不打断当前贾维斯交互）：</div>' +
+        '<div class="proj-list">' + listHtml + '</div>';
+    } else if (modKey === 'system') {
+      var cfg = brain.getConfig();
+      var isConn = hwBridge.isConnected();
+      drawerBody.innerHTML = '' +
+        '<div class="hd-head"><span>TELEMETRY · BRAIN · WEBSERIAL</span><button class="hd-close" id="closeDrawerBtn">✕ 收起</button></div>' +
+        '<div class="hd-title">🔌 硬件同步与真大脑配置</div>' +
+        '<div class="ctrl-block">' +
+          '<div class="ctrl-head"><span>实时渲染帧率: ' + liveFps + ' FPS</span><span>手势: ' + esc(handTracker ? handTracker.getMode().toUpperCase() : 'OFF') + '</span></div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+            '<button class="holo-btn cyan" id="connectSerialBtn">' + (isConn ? '✕ 断开硬件串口' : '🔌 连接 ESP32/NFC 串口') + '</button>' +
+            '<button class="holo-btn" data-sim="KNOB:85">🎛️ 模拟旋钮 85%</button>' +
+            '<button class="holo-btn" data-sim="NFC:BADGE">💳 模拟碰一碰胸牌</button>' +
+          '</div>' +
+          '<pre class="serial-box" id="serialLogArea">' + esc(serialLogs.join('\n')) + '</pre>' +
+        '</div>' +
+        '<div class="ctrl-block">' +
+          '<div class="ctrl-head"><span>🧠 大模型 Function Calling (' + (cfg.hasKey ? '已激活' : '免Key内核') + ')</span></div>' +
+          '<div class="cfg-row"><label>模型服务商</label>' +
+            '<select class="cfg-inp" id="llmProvSel">' +
+              '<option value="deepseek"' + (cfg.provider === 'deepseek' ? ' selected' : '') + '>DeepSeek V3</option>' +
+              '<option value="siliconflow"' + (cfg.provider === 'siliconflow' ? ' selected' : '') + '>硅基流动 Qwen2.5-72B</option>' +
+              '<option value="gemini"' + (cfg.provider === 'gemini' ? ' selected' : '') + '>Google Gemini 2.5 Flash</option>' +
+              '<option value="custom"' + (cfg.provider === 'custom' ? ' selected' : '') + '>自定义 OpenAI 兼容接口</option>' +
+            '</select>' +
+          '</div>' +
+          '<div class="cfg-row"><label>API Endpoint</label><input class="cfg-inp" id="llmEpInp" value="' + esc(cfg.endpoint) + '"></div>' +
+          '<div class="cfg-row"><label>Model ID</label><input class="cfg-inp" id="llmModInp" value="' + esc(cfg.model) + '"></div>' +
+          '<div class="cfg-row"><label>API Key (仅存本地浏览器)</label><input class="cfg-inp" type="password" id="llmKeyInp" placeholder="sk-..." value="' + esc(cfg.apiKey) + '"></div>' +
+          '<div style="display:flex;gap:6px;margin-top:8px">' +
+            '<button class="holo-btn active" id="saveLlmBtn" style="flex:1;justify-content:center">保存配置</button>' +
+            '<button class="holo-btn" id="clearLlmBtn">清空</button>' +
+          '</div>' +
+        '</div>';
 
-    var curProj = PROFILE.projects[titan.state.activePodIdx];
-    if (curProj) {
-      document.getElementById('frontPodReadout').innerHTML = '<small>' + esc(curProj.code) + '</small>' + esc(curProj.name);
+      document.getElementById('connectSerialBtn').addEventListener('click', function () {
+        if (hwBridge.isConnected()) { hwBridge.disconnect(); renderModuleDrawer('system'); }
+        else {
+          hwBridge.connect().then(function () {
+            showToast('USB 硬件串口已同步连接 (115200bps)！');
+            renderModuleDrawer('system');
+          }).catch(function (e) { showToast(e.message || '未选择串口设备'); });
+        }
+      });
+      drawerBody.querySelectorAll('[data-sim]').forEach(function (b) {
+        b.addEventListener('click', function () { hwBridge.simulatePacket(b.getAttribute('data-sim')); });
+      });
+      document.getElementById('llmProvSel').addEventListener('change', function (e) {
+        var pr = brain.presets[e.target.value];
+        if (pr) {
+          document.getElementById('llmEpInp').value = pr.endpoint;
+          document.getElementById('llmModInp').value = pr.model;
+        }
+      });
+      document.getElementById('saveLlmBtn').addEventListener('click', function () {
+        var s = brain.saveConfig({
+          provider: document.getElementById('llmProvSel').value,
+          endpoint: document.getElementById('llmEpInp').value,
+          model: document.getElementById('llmModInp').value,
+          apiKey: document.getElementById('llmKeyInp').value
+        });
+        showToast(s.hasKey ? '大模型 Function Calling 已激活！' : '已保存配置');
+        renderModuleDrawer('system');
+      });
+      document.getElementById('clearLlmBtn').addEventListener('click', function () {
+        brain.saveConfig({ apiKey: '' });
+        showToast('已切回零延迟内置语义内核');
+        renderModuleDrawer('system');
+      });
     }
+
+    var cBtn = document.getElementById('closeDrawerBtn');
+    if (cBtn) cBtn.addEventListener('click', closeDrawer);
   }
 
-  function applyPeelPercent(pct) {
-    var clamped = Math.max(0, Math.min(100, Math.round(pct)));
-    titan.setExplodeTarget(clamped / 100);
-    document.getElementById('peelSlider').value = clamped;
-    document.getElementById('peelValText').textContent = clamped + '%';
-    syncPostureUI();
+  function setSpectrumAndUI(specIdx) {
+    var sp = neural.applySpectrum(specIdx);
+    document.body.setAttribute('data-spectrum', sp.key);
+    var labels = { amber: '✨ 暖金光谱', cyan: '✨ 冰青光谱', crimson: '✨ 赤金光谱' };
+    document.getElementById('spectrumBtn').textContent = labels[sp.key] || '✨ 切换光谱';
+    SFX.tap();
+    hwBridge.send('LED:' + sp.key.toUpperCase());
+    return sp;
   }
 
-  function switchPosture(postureName, silent) {
-    var prev = titan.state.posture;
-    titan.setPosture(postureName);
-    syncPostureUI();
-
-    if (postureName === 'sentinel') {
-      SFX.slamDock();
-      triggerImpact(0.85, 0x00e5ff);
-      glideCamera(19.2, 0.0, 1.48, 0, 0.15, 0);
-      closeWing();
-      hwBridge.send('LED:CYAN');
-      if (!silent) speakLine('全部黑钛外骨骼已磁吸锁合，贾维斯回归巡航凝视态。', true);
-    } else if (postureName === 'anatomy') {
-      SFX.unlatch();
-      triggerImpact(0.95, 0x00e5ff);
-      applyPeelPercent(Math.max(82, Math.round(titan.state.explodeTarget * 100)));
-      glideCamera(21.5, 0.42, 1.38, 0, 0.15, 0);
-      hwBridge.send('LED:ANATOMY');
-      if (!silent) speakLine('液压锁销已解除：五层重工机械总成已沿轴向剥离悬停，滚轮或拖拽可直接检视。', false);
-    } else if (postureName === 'dock') {
-      SFX.ratchet();
-      triggerImpact(0.75, 0xe0a34e);
-      glideCamera(20.8, 0.0, 1.34, 0, 0.1, 0);
-      var frontP = PROFILE.projects[titan.state.activePodIdx];
-      if (!silent && frontP) {
-        speakLine('外圈棘轮轨道已就位，正前准星锁定「' + frontP.name + '」，点击撞针点火即可推入炉芯。', false);
-      }
-    } else if (postureName === 'overdrive') {
-      SFX.mossAlert();
-      triggerImpact(1.45, 0xff243c);
-      glideCamera(16.8, 0.0, 1.50, 0, 0.25, 0);
-      closeWing();
-      hwBridge.send('LED:CRIMSON_550W');
-      if (!silent && prev !== 'overdrive') {
-        speakLine('让人类永远保持理智，确实是一种奢求。550W 赤红量子主眼已接管空间站算力。', false);
-      }
-    }
-  }
-
-  function performSlamDock(podIdx) {
-    var proj = titan.slamDockPod(podIdx);
-    if (!proj) return;
-    SFX.slamDock();
-    var colNum = new THREE.Color(proj.color || '#00e5ff').getHex();
-    triggerImpact(1.35, colNum);
-    glideCamera(17.4, 0.12, 1.44, 0, 0.15, 0);
-    syncPostureUI();
-    openPodWing(proj);
-    hwBridge.send('DOCK:' + proj.id.toUpperCase());
-    if (proj.isPortalPod) {
-      speakLine('「' + proj.name + '」记忆舱已撞针啮合！三轴重工星盘已对齐成正前星门，可立即跃迁临沂三维沙盘！', false);
-    } else {
-      speakLine('撞针点火成功！「' + proj.name + '」已啮合至中央反应堆，战术翼面已同步解码。', false);
-    }
-  }
-
-  function triggerLinyiPortalJump() {
-    SFX.warp();
-    triggerImpact(1.5, 0xff9442);
-    document.getElementById('warpFlash').classList.add('on');
-    speakLine('三维机械星门全功率开启，正在空降《临沂 3D 城市空间图鉴》！', false);
-    var url = getLinyiUrl();
-    setTimeout(function () {
-      var w = window.open(url, '_blank', 'noopener');
-      if (!w) window.location.href = url;
-      setTimeout(function () { document.getElementById('warpFlash').classList.remove('on'); }, 480);
-    }, 520);
-  }
-
-  function executeToolAction(act) {
+  function runToolAction(act) {
     if (!act || !act.name) return;
     var a = act.args || {};
-    if (act.name === 'set_posture') {
-      switchPosture(a.posture || 'sentinel', true);
-    } else if (act.name === 'set_explode_level') {
-      if (titan.state.posture !== 'anatomy' && a.percent > 10) titan.setPosture('anatomy');
-      SFX.unlatch();
-      triggerImpact(0.7);
-      applyPeelPercent(a.percent);
-    } else if (act.name === 'dock_memory_pod') {
-      var idx = PROFILE.projects.findIndex(function (p) { return p.id === a.pod_id; });
-      performSlamDock(idx >= 0 ? idx : 0);
-    } else if (act.name === 'rotate_carousel') {
-      if (titan.state.posture !== 'dock') titan.setPosture('dock');
-      SFX.ratchet();
-      titan.rotateCarouselByStep(a.step || 1);
-      syncPostureUI();
-    } else if (act.name === 'launch_linyi_portal') {
-      triggerLinyiPortalJump();
+    if (act.name === 'set_cortex_expand') {
+      SFX.expand();
+      neural.setExpand((a.percent || 0) / 100);
+      if (currentModule === 'cortex') renderModuleDrawer('cortex');
+    } else if (act.name === 'set_spectrum') {
+      setSpectrumAndUI(a.index || 0);
+    } else if (act.name === 'summon_blueprint') {
+      activeBlueprint = a.kind || 'none';
+      neural.showHoloBlueprint(activeBlueprint === 'none' ? null : activeBlueprint);
+      if (currentModule === 'sandbox') renderModuleDrawer('sandbox');
+    } else if (act.name === 'open_module') {
+      renderModuleDrawer(a.module || 'cortex');
     }
   }
 
-  // =========================================================================
-  // 指针光线投射：悬停单瓣微弹 + 头盔三维视差 + 直接物理点选操控
-  // =========================================================================
+  // ===== 6 态真人手势引擎绑定 =====
   var raycaster = new THREE.Raycaster();
-  var pointerNdc = new THREE.Vector2(0, 0);
-  var visorTilt = { x: 0, y: 0 };
-  var visorStageEl = document.getElementById('visorStage');
-  var cursorTagEl = document.getElementById('cursorTag');
-  var ctTitleEl = document.getElementById('ctTitle');
-  var ctHintEl = document.getElementById('ctHint');
-  var lastHoverKey = '';
+  var laserNdc = new THREE.Vector2();
+  var _laserOrigin = new THREE.Vector3();
+  var _laserTarget = new THREE.Vector3();
 
-  var drag = { down: false, startX: 0, startY: 0, lastX: 0, lastY: 0, moved: 0 };
-
-  canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-  canvas.addEventListener('pointerdown', function (e) {
-    drag.down = true;
-    drag.startX = drag.lastX = e.clientX;
-    drag.startY = drag.lastY = e.clientY;
-    drag.moved = 0;
-  });
-
-  window.addEventListener('pointermove', function (e) {
-    var nx = (e.clientX / window.innerWidth) * 2 - 1;
-    var ny = -((e.clientY / window.innerHeight) * 2 - 1);
-    pointerNdc.set(nx, ny);
-
-    // 实时驱动 3D 机械主眼凝视你！
-    titan.setPointerGaze(nx, ny);
-
-    if (drag.down) {
-      var dx = e.clientX - drag.lastX;
-      var dy = e.clientY - drag.lastY;
-      drag.moved += Math.hypot(dx, dy);
-      drag.lastX = e.clientX;
-      drag.lastY = e.clientY;
-      desiredSpherical.theta -= dx * 0.0062;
-      desiredSpherical.phi = Math.max(0.55, Math.min(2.35, desiredSpherical.phi - dy * 0.0055));
-      cursorTagEl.classList.remove('on');
-      return;
-    }
-
-    // 悬停机械零件拾取（仅在非按钮区域时触发）
-    if (e.target === canvas) {
-      raycaster.setFromCamera(pointerNdc, camera);
-      var hits = raycaster.intersectObjects(titan.interactiveMeshes, false);
-      var hitInfo = titan.setHoverFromIntersection(hits.length ? hits[0].object : null);
-      if (hitInfo) {
-        cursorTagEl.style.left = Math.min(window.innerWidth - 260, e.clientX) + 'px';
-        cursorTagEl.style.top = Math.max(54, e.clientY) + 'px';
-        cursorTagEl.classList.add('on');
-        var hKey = hitInfo.kind === 'pod' ? ('pod-' + hitInfo.index) : ('part-' + hitInfo.part.type + '-' + hitInfo.part.index);
-        if (hKey !== lastHoverKey) {
-          lastHoverKey = hKey;
-          SFX.servoTick();
-          if (hitInfo.kind === 'pod') {
-            ctTitleEl.textContent = hitInfo.proj.code + ' · ' + hitInfo.proj.name;
-            ctHintEl.textContent = (titan.state.activePodIdx === hitInfo.index && titan.state.posture === 'dock')
-              ? '⚡ 点击直接撞针推入核心！'
-              : '点击拨动棘轮对准 / 装填';
-          } else {
-            ctTitleEl.textContent = hitInfo.part.label;
-            ctHintEl.textContent = hitInfo.part.type === 'optic'
-              ? '点击触发光学快门脉冲'
-              : '点击剥离检视机械总成';
-          }
-        }
-      } else {
-        lastHoverKey = '';
-        cursorTagEl.classList.remove('on');
-      }
-    } else {
-      titan.setHoverFromIntersection(null);
-      cursorTagEl.classList.remove('on');
-    }
-  });
-
-  window.addEventListener('pointerup', function (e) {
-    if (drag.down && drag.moved < 6 && e.target === canvas) {
-      raycaster.setFromCamera(pointerNdc, camera);
-      var hits = raycaster.intersectObjects(titan.interactiveMeshes, false);
-      if (hits.length) {
-        var info = titan.setHoverFromIntersection(hits[0].object);
-        if (info && info.kind === 'pod') {
-          if (titan.state.activePodIdx === info.index && titan.state.posture === 'dock') {
-            performSlamDock(info.index);
-          } else {
-            titan.setPosture('dock');
-            titan.rotateToPod(info.index);
-            SFX.ratchet();
-            triggerImpact(0.55, 0xe0a34e);
-            syncPostureUI();
-            speakLine('棘轮已锁定「' + info.proj.name + '」，再次点击或按空格执行撞针装填！', true);
-          }
-        } else if (info && info.kind === 'part') {
-          if (info.part.type === 'optic') {
-            // 点击主眼：快门急促收缩再张开，展示机械生命感！
-            SFX.unlatch();
-            titan.state.apertureCurrent = 0.14;
-            triggerImpact(0.75);
-            openPartWing(info.part);
-          } else {
-            if (titan.state.posture !== 'anatomy') {
-              switchPosture('anatomy', true);
-            } else {
-              SFX.servoTick();
-              triggerImpact(0.45);
-            }
-            openPartWing(info.part);
-          }
-        }
-      }
-    }
-    drag.down = false;
-  });
-
-  // 滚轮智能物理阻尼：装填态拨动棘轮卡盘！解构态推拉液压剥离！常规态推拉镜头景深！
-  var wheelCooldown = 0;
-  canvas.addEventListener('wheel', function (e) {
-    e.preventDefault();
-    var now = performance.now();
-    if (titan.state.posture === 'dock' && !e.ctrlKey && !e.altKey) {
-      if (now < wheelCooldown) return;
-      wheelCooldown = now + 150;
-      var dir = e.deltaY > 0 ? 1 : -1;
-      var nextP = titan.rotateCarouselByStep(dir);
-      SFX.ratchet();
-      triggerImpact(0.35, 0xe0a34e);
-      syncPostureUI();
-      if (nextP) scrambleText(document.getElementById('jarvisSpeech'), '棘轮拨盘定位 ▸ ' + nextP.code + '「' + nextP.name + '」', 200);
-      return;
-    }
-    if (titan.state.posture === 'anatomy' && !e.ctrlKey && !e.altKey) {
-      var nextPct = Math.round(titan.state.explodeTarget * 100) + (e.deltaY > 0 ? 6 : -6);
-      applyPeelPercent(nextPct);
-      if (now > wheelCooldown) { SFX.servoTick(); wheelCooldown = now + 65; }
-      return;
-    }
-    desiredSpherical.radius = Math.max(12.2, Math.min(32, desiredSpherical.radius + e.deltaY * 0.018));
-  }, { passive: false });
-
-  // =========================================================================
-  // 本地离线 MediaPipe 21 点骨骼手势联动实体机神
-  // =========================================================================
   var handTracker = window.JarvisHandTracker ? window.JarvisHandTracker.create({
     videoEl: document.getElementById('camVideo'),
     canvasEl: document.getElementById('handHudCanvas'),
     basePath: './assets/lib/mediapipe/',
-    onPalmOrbit: function (dx, dy, px, py) {
-      desiredSpherical.theta -= dx * 3.4;
-      desiredSpherical.phi = Math.max(0.6, Math.min(2.2, desiredSpherical.phi + dy * 2.1));
-      titan.setPointerGaze(px * 2 - 1, -(py * 2 - 1));
+    onOpenPalm: function (dx, dy, px, py, span) {
+      neural.showLaserAtWorld(null, null, false);
+      wantSph.theta -= dx * 3.8;
+      wantSph.phi = Math.max(0.65, Math.min(2.25, wantSph.phi + dy * 2.4));
+      neural.setPointerTilt(px * 2 - 1, -(py * 2 - 1));
+      // 五指舒展时皮质自然呼吸张开
+      neural.setExpand(0.32 + span * 0.52);
     },
-    onPinchExplode: function (pct) {
-      applyPeelPercent(Math.round(pct * 100));
+    onPinchScale: function (spanPct) {
+      neural.showLaserAtWorld(null, null, false);
+      // 👌 拇指食指捏拉：直接无级缩放整颗神经元球体 (0.78x ~ 1.58x)！
+      neural.setScale(0.78 + spanPct * 0.80);
     },
-    onFistSnap: function () {
-      switchPosture('sentinel', true);
-      speakLine('✊ 握拳重锤合拢：十二瓣黑钛外骨骼已磁吸锁死！', true);
+    onFist: function () {
+      neural.showLaserAtWorld(null, null, false);
+      SFX.condense();
+      neural.setExpand(0.04);
+      neural.setScale(0.92);
+      jarvisSay('✊ 握拳聚能：十八片全息意识皮质已向心坍缩凝聚。', true);
     },
-    onPeaceOverdrive: function () {
-      switchPosture(titan.state.overdrive ? 'sentinel' : 'overdrive', false);
+    onIndexPoint: function (tipX, tipY) {
+      // ☝️ 单食指激光束投射进 3D 空间！
+      laserNdc.set(tipX * 2 - 1, -(tipY * 2 - 1));
+      raycaster.setFromCamera(laserNdc, camera);
+      _laserOrigin.copy(camera.position).add(new THREE.Vector3(1.8, -1.6, -3).applyQuaternion(camera.quaternion));
+      var hits = raycaster.intersectObjects(neural.interactiveTargets, false);
+      if (hits.length) {
+        _laserTarget.copy(hits[0].point);
+        var obj = hits[0].object;
+        if (obj.userData.holoPart) {
+          neural.state.hoveredShellIdx = obj.userData.holoPart.index;
+        }
+      } else {
+        raycaster.ray.at(14, _laserTarget);
+        neural.state.hoveredShellIdx = -1;
+      }
+      neural.showLaserAtWorld(_laserOrigin, _laserTarget, true);
+    },
+    onPeace: function () {
+      var sp = setSpectrumAndUI(neural.state.spectrumIdx + 1);
+      jarvisSay('✌️ 光谱切换：已进入「' + sp.name + '」。', false);
+    },
+    onSwipe: function (dir) {
+      SFX.swipe();
+      var nextMod = neural.stepModuleOrbit(dir);
+      if (nextMod) {
+        renderModuleDrawer(nextMod.key);
+        jarvisSay('👋 隔空挥手切换：已展开「' + nextMod.title + '」。', true);
+      }
     },
     onTelemetry: function (info) {
-      document.getElementById('handModeBadge').textContent = info.mode === 'demo' ? 'SIM 21-DOF' : 'LIVE CAM';
-      document.getElementById('handStateVal').textContent = info.gesture;
-      titan.setPointerGaze(info.palmX * 2 - 1, -(info.palmY * 2 - 1));
+      document.getElementById('handModeLabel').textContent = info.mode === 'demo' ? 'SIM 21-PT' : 'LIVE 21-PT';
+      document.getElementById('handGestureText').textContent = info.gesture;
     }
   }) : null;
 
-  function syncHandButtons() {
+  function syncHandUI() {
     var m = handTracker ? handTracker.getMode() : 'off';
-    document.getElementById('handVisor').classList.toggle('on', m !== 'off');
-    var cBtn = document.getElementById('gestureCamBtn');
-    var sBtn = document.getElementById('gestureSimBtn');
+    document.getElementById('handHudCard').classList.toggle('on', m !== 'off');
+    var cBtn = document.getElementById('camHandBtn');
+    var sBtn = document.getElementById('simHandBtn');
     cBtn.classList.toggle('active', m === 'camera');
-    cBtn.textContent = m === 'camera' ? '✕ 关闭摄像头' : '🖐️ 真机手势';
+    cBtn.textContent = m === 'camera' ? '✕ 关镜头' : '🖐️ 真机手势';
     sBtn.classList.toggle('active', m === 'demo');
-    sBtn.textContent = m === 'demo' ? '✕ 停止推演' : '🤖 骨骼推演';
+    sBtn.textContent = m === 'demo' ? '✕ 停演示' : '🤖 骨骼演示';
+    if (m === 'off') neural.showLaserAtWorld(null, null, false);
   }
 
-  document.getElementById('gestureCamBtn').addEventListener('click', function () {
+  document.getElementById('camHandBtn').addEventListener('click', function () {
     if (!handTracker) return;
-    if (handTracker.getMode() === 'camera') { handTracker.stop(); syncHandButtons(); return; }
-    showToast('正在唤醒本地 MediaPipe 21点骨骼引擎…');
+    if (handTracker.getMode() === 'camera') { handTracker.stop(); syncHandUI(); return; }
+    showToast('正在启动 60fps 轻量化 21点手势追踪…');
     handTracker.startCamera().then(function () {
-      document.getElementById('camVideo').style.opacity = '0.52';
-      syncHandButtons();
-      speakLine('本地二十一点骨骼视觉已接通：双指拉开可直接剥离我的黑钛装甲，握拳瞬间重锤锁合，剪刀手唤醒 550W 形态。', false);
+      document.getElementById('camVideo').style.opacity = '0.48';
+      syncHandUI();
+      jarvisSay('视觉神经已接通：张掌散开皮质、👌 捏合无级缩放、握拳坍缩聚能、单食指发射激光、左右挥手切换模块！', false);
     }).catch(function () {
-      syncHandButtons();
-      showToast('未获摄像头权限，可点击右侧「🤖 骨骼推演」体验全套机械手势');
+      syncHandUI();
+      showToast('未检测到摄像头权限，可点击「🤖 骨骼演示」体验');
     });
   });
 
-  document.getElementById('gestureSimBtn').addEventListener('click', function () {
+  document.getElementById('simHandBtn').addEventListener('click', function () {
     if (!handTracker) return;
-    if (handTracker.getMode() === 'demo') { handTracker.stop(); syncHandButtons(); return; }
+    if (handTracker.getMode() === 'demo') { handTracker.stop(); syncHandUI(); return; }
     document.getElementById('camVideo').style.opacity = '0';
     handTracker.startDemo().then(function () {
-      syncHandButtons();
-      SFX.unlatch();
-      speakLine('二十一点骨骼自动推演启动：依次演示掌心凝视环绕、双指液压剥甲、握拳重锤锁死与 550W 奇点觉醒。', false);
+      syncHandUI();
+      SFX.expand();
+      jarvisSay('已开启二十一点骨骼自动演示：依次展示张掌散开、👌 双指缩放、☝️ 食指全息激光、✊ 握拳聚能与 ✌️ 光谱切换。', false);
     });
   });
 
-  // =========================================================================
-  // 按钮、自然语言对话与快捷键绑定
-  // =========================================================================
-  document.getElementById('postureGrid').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-posture]');
-    if (b) switchPosture(b.getAttribute('data-posture'), false);
+  // ===== 鼠标 / 触屏交互（拖拽旋转 + 滚轮缩放 + 点击空白收起抽屉） =====
+  var ptr = { down: false, lx: 0, ly: 0, moved: 0 };
+  var ndc = new THREE.Vector2();
+
+  canvas.addEventListener('pointerdown', function (e) {
+    ptr.down = true; ptr.lx = e.clientX; ptr.ly = e.clientY; ptr.moved = 0;
+  });
+  window.addEventListener('pointermove', function (e) {
+    var nx = (e.clientX / window.innerWidth) * 2 - 1;
+    var ny = -((e.clientY / window.innerHeight) * 2 - 1);
+    ndc.set(nx, ny);
+    neural.setPointerTilt(nx, ny);
+
+    if (ptr.down) {
+      var dx = e.clientX - ptr.lx, dy = e.clientY - ptr.ly;
+      ptr.moved += Math.hypot(dx, dy);
+      ptr.lx = e.clientX; ptr.ly = e.clientY;
+      wantSph.theta -= dx * 0.0065;
+      wantSph.phi = Math.max(0.55, Math.min(2.35, wantSph.phi - dy * 0.0055));
+      return;
+    }
+
+    if (e.target === canvas) {
+      raycaster.setFromCamera(ndc, camera);
+      var hits = raycaster.intersectObjects(neural.interactiveTargets, false);
+      if (hits.length && hits[0].object.userData.holoPart) {
+        neural.state.hoveredShellIdx = hits[0].object.userData.holoPart.index;
+      } else {
+        neural.state.hoveredShellIdx = -1;
+      }
+    }
   });
 
-  document.getElementById('peelSlider').addEventListener('input', function (e) {
-    applyPeelPercent(parseInt(e.target.value, 10));
-  });
-  document.getElementById('snapCloseBtn').addEventListener('click', function () {
-    switchPosture('sentinel', false);
-  });
-
-  document.getElementById('ratchetPrevBtn').addEventListener('click', function () {
-    SFX.ratchet(); triggerImpact(0.4, 0xe0a34e);
-    titan.rotateCarouselByStep(-1); syncPostureUI();
-  });
-  document.getElementById('ratchetNextBtn').addEventListener('click', function () {
-    SFX.ratchet(); triggerImpact(0.4, 0xe0a34e);
-    titan.rotateCarouselByStep(1); syncPostureUI();
-  });
-  document.getElementById('slamIgnitionBtn').addEventListener('click', function () {
-    performSlamDock(titan.state.activePodIdx);
-  });
-
-  document.getElementById('brainCfgBtn').addEventListener('click', function () {
-    SFX.servoTick();
-    if (activeWingMode === 'brain' && wingEl.classList.contains('open')) closeWing();
-    else openBrainConfigWing();
-  });
-  document.getElementById('hwSerialBtn').addEventListener('click', function () {
-    SFX.servoTick();
-    if (activeWingMode === 'serial' && wingEl.classList.contains('open')) closeWing();
-    else openHardwareSerialWing();
-  });
-  document.getElementById('linyiGateBtn').addEventListener('click', function () {
-    var linyiIdx = PROFILE.projects.findIndex(function (p) { return p.isPortalPod; });
-    if (titan.state.dockedPodIdx === linyiIdx) triggerLinyiPortalJump();
-    else performSlamDock(linyiIdx >= 0 ? linyiIdx : 2);
-  });
-  document.getElementById('sfxToggleBtn').addEventListener('click', function () {
-    audioEnabled = !audioEnabled;
-    var b = document.getElementById('sfxToggleBtn');
-    b.classList.toggle('active', audioEnabled);
-    b.textContent = audioEnabled ? '🔊 声效' : '🔇 静音';
-    if (!audioEnabled && window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch (e) {}
+  window.addEventListener('pointerup', function (e) {
+    if (ptr.down && ptr.moved < 6 && e.target === canvas) {
+      raycaster.setFromCamera(ndc, camera);
+      var hits = raycaster.intersectObjects(neural.interactiveTargets, false);
+      if (hits.length) {
+        var obj = hits[0].object;
+        if (obj.userData.moduleKey) {
+          SFX.tap();
+          renderModuleDrawer(obj.userData.moduleKey);
+        } else if (obj.userData.holoPart) {
+          SFX.expand();
+          var toggleOpen = neural.state.expandTarget < 0.45 ? 0.82 : 0.14;
+          neural.setExpand(toggleOpen);
+        }
+      } else if (drawerEl.classList.contains('open')) {
+        closeDrawer();
+      }
+    }
+    ptr.down = false;
   });
 
-  function submitUserCommand(rawText) {
-    var q = String(rawText || '').trim();
+  canvas.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    wantSph.r = Math.max(10.5, Math.min(28, wantSph.r + e.deltaY * 0.016));
+  }, { passive: false });
+
+  // ===== 底部模块与指令发送 =====
+  document.getElementById('modTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mod]');
+    if (!b) return;
+    var mk = b.getAttribute('data-mod');
+    SFX.tap();
+    if (currentModule === mk && drawerEl.classList.contains('open')) closeDrawer();
+    else renderModuleDrawer(mk);
+  });
+
+  document.getElementById('spectrumBtn').addEventListener('click', function () {
+    var sp = setSpectrumAndUI(neural.state.spectrumIdx + 1);
+    jarvisSay('已切换至「' + sp.name + '」。', true);
+  });
+
+  document.getElementById('soundBtn').addEventListener('click', function () {
+    soundEnabled = !soundEnabled;
+    var b = document.getElementById('soundBtn');
+    b.textContent = soundEnabled ? '🔊 语音' : '🔇 静音';
+    if (!soundEnabled && window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch (e) {}
+  });
+
+  function dispatchCommand(txt) {
+    var q = String(txt || '').trim();
     if (!q) return;
-    SFX.servoTick();
-    titan.state.apertureCurrent = 0.22; // 思考瞬间收缩快门！
-    scrambleText(document.getElementById('jarvisSpeech'), '神经回路解析中…', 180);
-
-    brain.ask(q, titan.state).then(function (res) {
+    SFX.tap();
+    brain.ask(q).then(function (res) {
       if (!res) return;
-      (res.actions || []).forEach(executeToolAction);
-      speakLine(res.reply, false);
+      (res.actions || []).forEach(runToolAction);
+      jarvisSay(res.reply, false);
     });
   }
 
-  document.getElementById('cmdSendBtn').addEventListener('click', function () {
+  document.getElementById('sendCmdBtn').addEventListener('click', function () {
     var inp = document.getElementById('cmdInput');
-    submitUserCommand(inp.value);
+    dispatchCommand(inp.value);
     inp.value = '';
   });
   document.getElementById('cmdInput').addEventListener('keydown', function (e) {
     if (e.key === 'Enter') {
-      submitUserCommand(e.target.value);
+      dispatchCommand(e.target.value);
       e.target.value = '';
     }
   });
 
-  // 浏览器原生语音识别下令
   var SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var recInstance = null;
-  document.getElementById('voiceInputBtn').addEventListener('click', function () {
-    if (!SpeechRec) {
-      showToast('当前浏览器不支持语音听写，请直接输入文字指令');
-      document.getElementById('cmdInput').focus();
-      return;
-    }
-    if (recInstance) { try { recInstance.stop(); } catch (e) {} recInstance = null; return; }
+  var rec = null;
+  document.getElementById('micCmdBtn').addEventListener('click', function () {
+    if (!SpeechRec) { showToast('当前浏览器不支持语音听写，请输入文字指令'); return; }
+    if (rec) { try { rec.stop(); } catch (e) {} rec = null; return; }
     try {
-      recInstance = new SpeechRec();
-      recInstance.lang = 'zh-CN';
-      document.getElementById('voiceInputBtn').textContent = '🔴 聆听…';
-      recInstance.onresult = function (ev) {
-        var txt = ev.results[0][0].transcript;
-        submitUserCommand(txt);
-      };
-      recInstance.onend = function () {
-        document.getElementById('voiceInputBtn').textContent = '🎙️ 语音';
-        recInstance = null;
-      };
-      recInstance.start();
-    } catch (e) {
-      document.getElementById('voiceInputBtn').textContent = '🎙️ 语音';
-    }
+      rec = new SpeechRec();
+      rec.lang = 'zh-CN';
+      document.getElementById('micCmdBtn').textContent = '🔴';
+      rec.onresult = function (ev) { dispatchCommand(ev.results[0][0].transcript); };
+      rec.onend = function () { document.getElementById('micCmdBtn').textContent = '🎙️'; rec = null; };
+      rec.start();
+    } catch (e) { document.getElementById('micCmdBtn').textContent = '🎙️'; }
   });
 
-  // 键盘战术快捷键 (1/2/3/4 切姿态, 左右键拨棘轮, 空格撞针点火, H 纯净检视, Esc 收起面板)
   window.addEventListener('keydown', function (e) {
-    var tag = (e.target && e.target.tagName) || '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    if (e.key === '1') switchPosture('sentinel', false);
-    else if (e.key === '2') switchPosture('anatomy', false);
-    else if (e.key === '3') switchPosture('dock', false);
-    else if (e.key === '4') switchPosture('overdrive', false);
-    else if (e.key === 'ArrowLeft') {
-      if (titan.state.posture !== 'dock') titan.setPosture('dock');
-      SFX.ratchet(); titan.rotateCarouselByStep(-1); syncPostureUI();
-    } else if (e.key === 'ArrowRight') {
-      if (titan.state.posture !== 'dock') titan.setPosture('dock');
-      SFX.ratchet(); titan.rotateCarouselByStep(1); syncPostureUI();
-    } else if (e.key === ' ') {
-      e.preventDefault();
-      if (titan.state.posture === 'dock') performSlamDock(titan.state.activePodIdx);
-      else switchPosture(titan.state.posture === 'anatomy' ? 'sentinel' : 'anatomy', false);
-    } else if (e.key.toLowerCase() === 'h') {
-      document.body.classList.toggle('clean-visor');
-      showToast(document.body.classList.contains('clean-visor') ? '纯净机械检视模式 (按 H 恢复面甲)' : '战术面甲已恢复');
-    } else if (e.key === 'Escape') {
-      if (document.body.classList.contains('clean-visor')) document.body.classList.remove('clean-visor');
-      else closeWing();
-    }
+    if (e.key === 'Escape') closeDrawer();
   });
 
   window.addEventListener('resize', function () {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(window.innerWidth, window.innerHeight);
-    if (composer) composer.setSize(window.innerWidth, window.innerHeight);
+    wantSph.r = getIdealRadius();
   });
 
-  // =========================================================================
-  // 60fps 主渲染与物理动力学循环
-  // =========================================================================
+  // ===== 满帧 60FPS 主循环 =====
   var clock = new THREE.Clock();
-  var servoReadoutEl = document.getElementById('servoReadout');
-  var compassTicksEl = document.getElementById('compassTicks');
-  var frameCounter = 0;
-
-  // 开场唤醒仪式：从微拆解态“咔嚓”锁合就位！
-  titan.state.explodeCurrent = 0.45;
-  syncPostureUI();
+  var fpsFrames = 0, fpsTimer = 0;
+  var fpsBadgeEl = document.getElementById('fpsBadge');
+  var pulseDotEl = document.getElementById('pulseDot');
 
   function animate() {
     requestAnimationFrame(animate);
     var dt = Math.min(clock.getDelta(), 0.05);
     var elapsed = clock.elapsedTime;
-    var nowMs = performance.now();
-    frameCounter++;
+    var now = performance.now();
 
-    var isSpeaking = nowMs < speakUntil;
-    if (isSpeaking) titan.pulseAperture(0.85);
-
-    // 1. 更新 3D 贾维斯 × MOSS 重工机械实体
-    titan.update(dt, elapsed);
-
-    // 2. 远景地球与 ISS 低速轨道漂移
-    if (bgEarth) bgEarth.rotation.y += dt * 0.012;
-    issOrbitGroup.position.y = 12.5 + Math.sin(elapsed * 0.4) * 0.5;
-
-    // 3. 物理冲击波环扩散
-    if (shockWaveProg < 1.0) {
-      shockWaveProg += dt * 2.4;
-      var sc = 1 + shockWaveProg * 9.5;
-      shockRingMesh.scale.set(sc, sc, 1);
-      shockRingMat.opacity = Math.max(0, (1 - shockWaveProg) * 0.78);
-    } else {
-      shockRingMat.opacity = 0;
+    fpsFrames++;
+    fpsTimer += dt;
+    if (fpsTimer >= 0.5) {
+      liveFps = Math.min(120, Math.round(fpsFrames / fpsTimer));
+      fpsBadgeEl.textContent = liveFps + ' FPS';
+      fpsFrames = 0; fpsTimer = 0;
     }
 
-    // 4. FOV 弹簧回弹动力学 (Dolly-Kick)
-    var springForce = -fovOffset * 68 - fovVelocity * 11.5;
-    fovVelocity += springForce * dt;
-    fovOffset += fovVelocity * dt;
-    var nextFov = BASE_FOV + fovOffset;
-    if (Math.abs(camera.fov - nextFov) > 0.01) {
-      camera.fov = nextFov;
-      camera.updateProjectionMatrix();
-    }
+    var speaking = now < speakEndMs;
+    if (speaking) neural.pulseSpeech(0.9);
+    else pulseDotEl.classList.remove('speaking');
 
-    // 5. 球面阻尼相机 + 战术震屏偏移
-    var camLerp = Math.min(1, dt * 7.5);
-    camTarget.lerp(desiredTarget, camLerp);
-    camSpherical.radius += (desiredSpherical.radius - camSpherical.radius) * camLerp;
-    camSpherical.theta += (desiredSpherical.theta - camSpherical.theta) * camLerp;
-    camSpherical.phi += (desiredSpherical.phi - camSpherical.phi) * camLerp;
+    neural.update(dt, elapsed);
 
-    var shakeX = 0, shakeY = 0;
-    if (shakeIntensity > 0.01) {
-      shakeX = (Math.random() - 0.5) * shakeIntensity * 0.42;
-      shakeY = (Math.random() - 0.5) * shakeIntensity * 0.42;
-      shakeIntensity *= Math.pow(0.04, dt);
-    } else {
-      shakeIntensity = 0;
-    }
+    var ck = Math.min(1, dt * 7.5);
+    camSph.r += (wantSph.r - camSph.r) * ck;
+    camSph.theta += (wantSph.theta - camSph.theta) * ck;
+    camSph.phi += (wantSph.phi - camSph.phi) * ck;
 
-    var sinP = Math.sin(camSpherical.phi);
+    var sinP = Math.sin(camSph.phi);
     camera.position.set(
-      camTarget.x + camSpherical.radius * sinP * Math.sin(camSpherical.theta) + shakeX,
-      camTarget.y + camSpherical.radius * Math.cos(camSpherical.phi) + shakeY,
-      camTarget.z + camSpherical.radius * sinP * Math.cos(camSpherical.theta)
+      camSph.r * sinP * Math.sin(camSph.theta),
+      camSph.r * Math.cos(camSph.phi) * 0.85,
+      camSph.r * sinP * Math.cos(camSph.theta)
     );
-    camera.lookAt(camTarget);
+    camera.lookAt(0, -0.25, 0);
 
-    // 6. 头盔视差浮动 + 顶部罗盘与伺服度数跳变 + 声波柱律动 (纯 2D translate3d 确保所有顶栏按钮零遮挡可点)
-    visorTilt.x += (-pointerNdc.x * 7.5 - visorTilt.x) * Math.min(1, dt * 8);
-    visorTilt.y += (pointerNdc.y * 5.0 - visorTilt.y) * Math.min(1, dt * 8);
-    visorStageEl.style.transform = 'translate3d(' + (visorTilt.x + shakeX * 14).toFixed(1) + 'px,' + (visorTilt.y - shakeY * 14).toFixed(1) + 'px,0)';
-
-    if (frameCounter % 2 === 0) {
-      var azmDeg = ((titan.state.gazeYaw * 180 / Math.PI) + (camSpherical.theta * 180 / Math.PI)) % 360;
-      var elvDeg = -(titan.state.gazePitch * 180 / Math.PI);
-      var fStop = (3.2 - titan.state.apertureCurrent * 1.8).toFixed(1);
-      servoReadoutEl.textContent =
-        'AZM ' + (azmDeg >= 0 ? '+' : '') + azmDeg.toFixed(1) + '° // ELV ' + (elvDeg >= 0 ? '+' : '') + elvDeg.toFixed(1) + '° // IRIS F/' + fStop;
-      compassTicksEl.style.transform = 'translateX(' + (-((camSpherical.theta * 90) % 140) - 30).toFixed(1) + 'px)';
-
-      for (var wi = 0; wi < waveBarEls.length; wi++) {
-        var h = isSpeaking
-          ? (4 + Math.abs(Math.sin(elapsed * 18 + wi * 0.75)) * 14)
-          : (titan.state.overdrive ? (3 + Math.abs(Math.sin(elapsed * 6 + wi * 0.5)) * 6) : 3);
-        waveBarEls[wi].style.height = h.toFixed(1) + 'px';
-      }
-    }
-
-    if (composer) {
-      composer.render(dt);
-    } else {
-      renderer.render(scene, camera);
-    }
+    renderer.render(scene, camera);
   }
   animate();
 })();
