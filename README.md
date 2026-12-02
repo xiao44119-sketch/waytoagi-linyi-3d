@@ -1,15 +1,15 @@
 <div align="center">
 
-# 🌌 贾维斯 3D 全息元宇宙中枢 × 临沂城市空间图鉴 (HOLO OS v4.5)
+# 🌌 贾维斯 · 实体机神中枢 × 临沂城市空间图鉴 (TITAN CORE v5.0)
 
-**星港 · 贾维斯 AGI 元宇宙中枢 × 临沂千年文脉 3D 交互图鉴**
+**重工业 PBR 三维机械生命体（贾维斯 × 550W MOSS 双态融合）× 临沂千年文脉 3D 交互图鉴**
 
-[![Live 3D · 贾维斯全息中枢](https://img.shields.io/badge/🌌_LIVE_3D-贾维斯全息中枢_v4.5-00E5D8?style=for-the-badge&labelColor=0A0F1A)](https://xiao44119-sketch.github.io/waytoagi-linyi-3d/galaxy.html)
+[![Live 3D · 贾维斯实体机神](https://img.shields.io/badge/🌌_LIVE_3D-贾维斯实体机神_v5.0-00E5FF?style=for-the-badge&labelColor=0A0F1A)](https://xiao44119-sketch.github.io/waytoagi-linyi-3d/galaxy.html)
 [![Live 3D · 临沂空间图鉴](https://img.shields.io/badge/🏙️_LIVE_3D-临沂_3D_空间图鉴-FF9A54?style=for-the-badge&labelColor=0A0F1A)](https://xiao44119-sketch.github.io/waytoagi-linyi-3d/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-38BDF8?style=for-the-badge&labelColor=0A0F1A)](./LICENSE)
-[![MediaPipe 21-DOF](https://img.shields.io/badge/MediaPipe_WASM-21点离线骨骼手势-FFB347?style=for-the-badge&labelColor=0A0F1A)](#architecture)
+[![WebSerial + MediaPipe](https://img.shields.io/badge/WebSerial_&_21--DOF-软硬一体空间中枢-FF243C?style=for-the-badge&labelColor=0A0F1A)](#architecture)
 
-*Built for **WaytoAGI · 万物皆可交互** — 零安装、100% 本地离线可用的双世界 3D WebGL 空间操作系统：将近地轨道上的**贾维斯全息元宇宙中枢**（含本地 MediaPipe 21 点骨骼手势、3,600 粒子声波呼吸核、UnrealBloom 辉光与个人开源作品星环）通过三维虫洞与真实 OpenStreetMap **临沂三维文化沙盘**无缝连通。*
+*Built for **WaytoAGI · 万物皆可交互** & **HackFlows 青岛黑客松** — 告别半透明词云虚影，以真实 Three.js PBR 重金属反射（PMREM）、10 叶片物理伺服光圈、12 瓣液压黑钛外骨骼、棘轮撞针能量舱、大模型 Function Calling 与原生 WebSerial 硬件串口桥，打造可亲手剥离与对话的浏览器三维机械生命体。*
 
 </div>
 
@@ -17,9 +17,9 @@
 
 ## ✨ Live Previews (Real 60fps WebGL Captures)
 
-| 🖐️ HOLO OS v4.5 · 21-DOF Hand HUD & Creator Architecture Dissect | ✈️ Cyber-Wing Avatar Flight Past ISS & NASA Earth |
+| 🔴 TITAN CORE v5.0 · 550W MOSS Crimson Aperture & Heavy Titanium Crown | ✈️ Orbital Backdrop & Spatial Stargate |
 | :---: | :---: |
-| ![Jarvis v4.5 21-DOF Hand & Creator Orbit](./docs/preview-jarvis-v45.png) | ![Avatar Flight Past ISS](./docs/preview-avatar-iss.png) |
+| ![TITAN CORE v5.0 550W MOSS State](./docs/preview-titan-v5.png) | ![Avatar Flight Past ISS](./docs/preview-avatar-iss.png) |
 
 | 🔧 Holo-Forge · 4-Layer Exploded Diorama | 🏙️ Real OSM Linyi 3D City Atlas · Bamboo Excavation × GLSL Ink Pond |
 | :---: | :---: |
